@@ -439,6 +439,9 @@
     return html;
   }
 
+  // Categories that already have their own big page banner (img/banner_<id>.jpg)
+  var CATEGORY_BANNERS = ['gold_alloys', 'silver_alloys'];
+
   // ---------- Router ----------
 
   function route() {
@@ -451,8 +454,9 @@
     // Page banners (Siza's images). Pages without their own yet reuse the button photo.
     if (parts[0] === 'pickcalc') banner = 'banner_calc';
     else if (parts[0] === 'karat') banner = 'banner_karat';
-    else if (parts[0] === 'wire') banner = parts[1] === 'rolling' ? 'tool_wire' : 'banner_wire';
-    else if ((parts[0] === 'category' || parts[0] === 'item') && findCategory(parts[1])) banner = parts[1];
+    else if (parts[0] === 'wire') banner = parts[1] === 'rolling' ? 'banner_rolling' : 'banner_wire';
+    else if ((parts[0] === 'category' || parts[0] === 'item') && findCategory(parts[1]))
+      banner = CATEGORY_BANNERS.indexOf(parts[1]) >= 0 ? 'banner_' + parts[1] : parts[1];
     document.body.style.setProperty('--banner', banner ? 'url(img/' + banner + '.jpg)' : 'none');
     app.classList.toggle('home', parts.length === 0);
     if (parts.length === 0) return renderHome();
