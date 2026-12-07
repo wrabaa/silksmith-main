@@ -1,6 +1,13 @@
 # SilkSmith — Fix & Upgrade Plan
 
-*Made 6 Dec 2026 (Siza & Claude). Updated 7 Dec: technical fixes done, data fixes still waiting for photos.*
+*Made 6 Dec 2026 (Siza & Claude). Updated 7 Dec evening: all data checked against Siza's original sheet photos.*
+
+## Checked against the original sheets (7 Dec)
+- Fixed: white golds 585/500/375 had nickel and zinc swapped; dense red 750 is Ag 83 / Cu 167 (not Cu/Ni); dense white 750 is Cu 25 / Ni 195 / Zn 30 (now adds to 1000); Bronzo A is aluminium bronze (Cu 900 / Al 100), not tin.
+- Added: Silver 800 with zinc (800/150/50) and 925 with cadmium (925/50/Cd 25), the former unverified "925 repair" line.
+- Confirmed as written: all coloured 750 solders, Pt/Pd solders (the column really is platinum), silver solders, costume alloys.
+- Still blocked, confirmed on the sheet itself: white 750 tenera (adds to 960) and the 375/500/585 solders (cadmium added on top of 1000). Siza to decide.
+- Still open: the dense alloys' densities (16.5-16.9) are impossible; page 41 (merged 18kt/14kt solder recipe).
 *Live soon at wrabaa.github.io/silksmith-main/ (turn on Pages first).*
 
 ## The order

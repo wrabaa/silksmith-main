@@ -11,7 +11,6 @@ CATEGORIES = {
 }
 
 CATEGORY_NOTES = {
-    "silver_alloys": "الصورة غير واضحة، تبدو تقريباً 925 فضة / 50 نحاس / 25 زنك. راجع الأصل قبل الاستعمال.",
     "solders": "ترتيب الصورة غير واضح، يبدو كوصفتين مدموجتين. عيار 18: ‏1.25 غ ذهب عيار 18 + ‏1.0 غ فضة صافية، ثم منفصلة ‏2.25 غ ذهب عيار 18 + ‏0.50 غ فضة صافية + ‏0.25 غ نحاس. عيار 14: ‏2.0 غ ذهب عيار 14 + ‏0.5 غ فضة صافية. راجع الصفحة الأصلية قبل الاستعمال.",
 }
 
@@ -38,6 +37,8 @@ EXACT = {
     "White gold (Ag/Cu/Ni/Zn) — 500‰": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 500‰",
     "White gold (Ag/Cu/Ni/Zn) — 375‰": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 375‰",
     "Silver 800": "فضة 800",
+    "Silver 800 (with zinc)": "فضة 800 (مع زنك)",
+    "Sterling silver 925 (with cadmium)": "فضة إسترليني 925 (مع كادميوم)",
     "Sterling silver 925": "فضة إسترليني 925",
     "Gold solder green/yellow 750, forte": "لحام ذهب أخضر/أصفر 750، قوي",
     "Gold solder green/yellow 750, media": "لحام ذهب أخضر/أصفر 750، متوسط",
@@ -73,14 +74,22 @@ EXACT = {
     "Alpacca": "ألباكا",
     "Ottone (brass)": "نحاس أصفر",
     "Peltro (pewter)": "بيوتر (قصدير)",
-    "Bronzo (variant A)": "برونز (نوع أ)",
-    "Bronzo (variant B)": "برونز (نوع ب)",
+    "Bronzo A (aluminium bronze)": "برونز ألمنيوم",
+    "Bronzo B (tin bronze)": "برونز قصدير",
 }
 
 DENSE = {"yellow_750": "ذهب أصفر 750 (كثيف)", "red_750": "ذهب أحمر 750 (كثيف)", "white_750": "ذهب أبيض 750 (كثيف)"}
 
 NOTES = {
     "Ammonium chloride: pinch": "نشادر: رشّة",
+    "Checked on the original sheet: it really says 820 / 90 / 50, which adds up to 960, not 1000. Probably a misprint on the sheet.":
+        "تم التحقق من الورقة الأصلية: مكتوب فعلاً 820 / 90 / 50، والمجموع 960 وليس 1000. على الأرجح خطأ طباعي في الورقة.",
+    "Checked on the original sheet: gold + silver + copper = 1000, and the 90 cadmium is added on top. So the finished solder is only 344\u2030 gold: a solder FOR soldering 375 gold, below 375 itself.":
+        "تم التحقق من الورقة الأصلية: ذهب + فضة + نحاس = 1000، والكادميوم 90 يُضاف فوقها. لذلك اللحام النهائي فيه 344‰ ذهب فقط: لحام لِلحم ذهب 375، وهو أقل من 375.",
+    "Checked on the original sheet: gold + silver + copper = 1000, and the 60 cadmium is added on top. So the finished solder is only 472\u2030 gold: a solder FOR soldering 500 gold, below 500 itself.":
+        "تم التحقق من الورقة الأصلية: ذهب + فضة + نحاس = 1000، والكادميوم 60 يُضاف فوقها. لذلك اللحام النهائي فيه 472‰ ذهب فقط: لحام لِلحم ذهب 500، وهو أقل من 500.",
+    "Checked on the original sheet: it really says 585 / 300 / 125 / 30 = 1040. Gold + silver + copper = 1010 here (probably a misprint), plus the cadmium on top. The finished solder is about 562\u2030 gold.":
+        "تم التحقق من الورقة الأصلية: مكتوب فعلاً 585 / 300 / 125 / 30 = 1040. ذهب + فضة + نحاس = 1010 هنا (على الأرجح خطأ طباعي)، والكادميوم فوقها. اللحام النهائي فيه حوالي 562‰ ذهب.",
 }
 
 def dense_name(key, density):

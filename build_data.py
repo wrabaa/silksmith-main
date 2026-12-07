@@ -77,10 +77,11 @@ sa = src["silver_alloys"]
 comps_sa = sa["components"]
 silver_items = [
     item("Silver 800", comps_sa, sa["800"]),
+    item("Silver 800 (with zinc)", comps_sa, sa["800_zinc"]),
     item("Sterling silver 925", comps_sa, sa["925_standard"]),
+    item("Sterling silver 925 (with cadmium)", comps_sa, sa["925_cadmium"]),
 ]
-categories.append({"id": "silver_alloys", "name": "Silver Alloys", "icon": "ti-bars", "type": "calculator", "items": silver_items,
-                    "note": sa.get("925_repair_UNVERIFIED")})
+categories.append({"id": "silver_alloys", "name": "Silver Alloys", "icon": "ti-bars", "type": "calculator", "items": silver_items})
 
 # --- Solders ---
 solder_items = []
@@ -159,7 +160,7 @@ comps_ca = ca["components"]
 ca_labels = {
     "oro_telmy": "Oro Telmy", "oro_cruscal": "Oro Cruscal", "argentone": "Argentone",
     "pack_fond": "Pack Fond", "alpacca": "Alpacca", "ottone_brass": "Ottone (brass)",
-    "peltro_pewter": "Peltro (pewter)", "bronzo_bronze_a": "Bronzo (variant A)", "bronzo_bronze_b": "Bronzo (variant B)"
+    "peltro_pewter": "Peltro (pewter)", "bronzo_bronze_a": "Bronzo A (aluminium bronze)", "bronzo_bronze_b": "Bronzo B (tin bronze)"
 }
 costume_items = []
 for key, ratio in ca.items():
@@ -168,6 +169,22 @@ for key, ratio in ca.items():
     costume_items.append(item(ca_labels.get(key, key), comps_ca, ratio))
 
 categories.append({"id": "costume_alloys", "name": "Costume Alloys", "icon": "ti-stack", "type": "calculator", "items": costume_items})
+
+# --- Recipes that don't add up to 1000: checked on the original sheet (7 Dec 2026) ---
+SHEET_NOTES = {
+    "Gold solder white 750, tenera":
+        "Checked on the original sheet: it really says 820 / 90 / 50, which adds up to 960, not 1000. Probably a misprint on the sheet.",
+    "Gold solder \u2014 375\u2030":
+        "Checked on the original sheet: gold + silver + copper = 1000, and the 90 cadmium is added on top. So the finished solder is only 344\u2030 gold: a solder FOR soldering 375 gold, below 375 itself.",
+    "Gold solder \u2014 500\u2030":
+        "Checked on the original sheet: gold + silver + copper = 1000, and the 60 cadmium is added on top. So the finished solder is only 472\u2030 gold: a solder FOR soldering 500 gold, below 500 itself.",
+    "Gold solder \u2014 585\u2030":
+        "Checked on the original sheet: it really says 585 / 300 / 125 / 30 = 1040. Gold + silver + copper = 1010 here (probably a misprint), plus the cadmium on top. The finished solder is about 562\u2030 gold.",
+}
+for cat in categories:
+    for it in cat["items"]:
+        if it.get("name") in SHEET_NOTES:
+            it["note"] = SHEET_NOTES[it["name"]]
 
 # --- Arabic: every category, note and recipe name (fails loudly if one is missing) ---
 for cat in categories:

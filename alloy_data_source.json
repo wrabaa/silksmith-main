@@ -1,4 +1,5 @@
 {
+  "verified": "Checked line by line against the original sheet photos, 7 Dec 2026.",
   "notes": "All 'per_1000' arrays are millesimi (parts per 1000, i.e. proportions). 'grams' recipes scale proportionally to any target weight.",
   "gold_solders_by_color_750": {
     "components": ["Au", "Ag", "Cu", "Cd"],
@@ -54,21 +55,22 @@
   },
   "white_gold_alloys": {
     "components": ["Au","Ag","Cu","Ni","Zn"],
-    "585": [585,0,160,65,190],
-    "500": [500,0,210,90,200],
-    "375": [375,65,280,90,190]
+    "585": [585,0,160,190,65],
+    "500": [500,0,210,200,90],
+    "375": [375,65,280,190,90]
   },
   "silver_alloys": {
-    "components": ["Ag","Cu","Zn"],
-    "800": [800,200,0],
-    "925_standard": [925,75,0],
-    "925_repair_UNVERIFIED": "photo unclear, looked like ~925 Ag / 50 Cu / 25 Zn — re-check original before using"
+    "components": ["Ag","Cu","Zn","Cd"],
+    "800": [800,200,0,0],
+    "800_zinc": [800,150,50,0],
+    "925_standard": [925,75,0,0],
+    "925_cadmium": [925,50,0,25]
   },
   "other_gold_alloys": {
     "components": ["Au","Ag","Cu","Ni","Zn","density_g_cm3"],
     "yellow_750": [750,185,65,0,0,16.9],
-    "red_750": [750,0,83,167,0,16.7],
-    "white_750": [750,0,0,25,195,16.5]
+    "red_750": [750,83,167,0,0,16.7],
+    "white_750": [750,0,25,195,30,16.5]
   },
   "non_precious_costume_alloys": {
     "components": ["Cu","Zn","Ni","Sn","Al"],
@@ -79,7 +81,7 @@
     "alpacca": [500,300,200,0,0],
     "ottone_brass": [600,400,0,0,0],
     "peltro_pewter": [100,0,0,900,0],
-    "bronzo_bronze_a": [900,0,0,100,0],
+    "bronzo_bronze_a": [900,0,0,0,100],
     "bronzo_bronze_b": [750,0,0,250,0]
   },
   "practical_solder_recipes_grams": {

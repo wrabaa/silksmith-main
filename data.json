@@ -361,8 +361,8 @@
             585,
             0,
             160,
-            65,
-            190
+            190,
+            65
           ],
           "unit": "per_1000",
           "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 585‰"
@@ -380,8 +380,8 @@
             500,
             0,
             210,
-            90,
-            200
+            200,
+            90
           ],
           "unit": "per_1000",
           "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 500‰"
@@ -399,8 +399,8 @@
             375,
             65,
             280,
-            90,
-            190
+            190,
+            90
           ],
           "unit": "per_1000",
           "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 375‰"
@@ -437,15 +437,15 @@
           ],
           "ratio": [
             750,
-            0,
             83,
             167,
+            0,
             0
           ],
           "unit": "per_1000",
-          "note": "Density doubtful: the sheet says 16.7 g/cm³, but this recipe works out to about 15.0. No 18k alloy of these metals reaches 16.7. Check the original photo.",
+          "note": "Density doubtful: the sheet says 16.7 g/cm³, but this recipe works out to about 15.3. No 18k alloy of these metals reaches 16.7. Check the original photo.",
           "name_ar": "ذهب أحمر 750 (كثيف) — كثافة الورقة 16.7 غ/سم³",
-          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.7 غ/سم³، لكن هذه الوصفة تعطي حوالي 15.0. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.7. راجع الصورة الأصلية."
+          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.7 غ/سم³، لكن هذه الوصفة تعطي حوالي 15.3. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.7. راجع الصورة الأصلية."
         },
         {
           "name": "White gold 750 (dense) — sheet density 16.5 g/cm³",
@@ -459,14 +459,14 @@
           "ratio": [
             750,
             0,
-            0,
             25,
-            195
+            195,
+            30
           ],
           "unit": "per_1000",
-          "note": "Density doubtful: the sheet says 16.5 g/cm³, but this recipe works out to about 14.1. No 18k alloy of these metals reaches 16.5. Check the original photo.",
+          "note": "Density doubtful: the sheet says 16.5 g/cm³, but this recipe works out to about 14.8. No 18k alloy of these metals reaches 16.5. Check the original photo.",
           "name_ar": "ذهب أبيض 750 (كثيف) — كثافة الورقة 16.5 غ/سم³",
-          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.5 غ/سم³، لكن هذه الوصفة تعطي حوالي 14.1. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.5. راجع الصورة الأصلية."
+          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.5 غ/سم³، لكن هذه الوصفة تعطي حوالي 14.8. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.5. راجع الصورة الأصلية."
         }
       ],
       "name_ar": "سبائك الذهب"
@@ -482,35 +482,71 @@
           "components": [
             "Ag",
             "Cu",
-            "Zn"
+            "Zn",
+            "Cd"
           ],
           "ratio": [
             800,
             200,
+            0,
             0
           ],
           "unit": "per_1000",
           "name_ar": "فضة 800"
         },
         {
+          "name": "Silver 800 (with zinc)",
+          "components": [
+            "Ag",
+            "Cu",
+            "Zn",
+            "Cd"
+          ],
+          "ratio": [
+            800,
+            150,
+            50,
+            0
+          ],
+          "unit": "per_1000",
+          "name_ar": "فضة 800 (مع زنك)"
+        },
+        {
           "name": "Sterling silver 925",
           "components": [
             "Ag",
             "Cu",
-            "Zn"
+            "Zn",
+            "Cd"
           ],
           "ratio": [
             925,
             75,
+            0,
             0
           ],
           "unit": "per_1000",
           "name_ar": "فضة إسترليني 925"
+        },
+        {
+          "name": "Sterling silver 925 (with cadmium)",
+          "components": [
+            "Ag",
+            "Cu",
+            "Zn",
+            "Cd"
+          ],
+          "ratio": [
+            925,
+            50,
+            0,
+            25
+          ],
+          "unit": "per_1000",
+          "name_ar": "فضة إسترليني 925 (مع كادميوم)"
         }
       ],
-      "note": "photo unclear, looked like ~925 Ag / 50 Cu / 25 Zn — re-check original before using",
-      "name_ar": "سبائك الفضة",
-      "note_ar": "الصورة غير واضحة، تبدو تقريباً 925 فضة / 50 نحاس / 25 زنك. راجع الأصل قبل الاستعمال."
+      "name_ar": "سبائك الفضة"
     },
     {
       "id": "solders",
@@ -648,7 +684,9 @@
             50
           ],
           "unit": "per_1000",
-          "name_ar": "لحام ذهب أبيض 750، طري"
+          "note": "Checked on the original sheet: it really says 820 / 90 / 50, which adds up to 960, not 1000. Probably a misprint on the sheet.",
+          "name_ar": "لحام ذهب أبيض 750، طري",
+          "note_ar": "تم التحقق من الورقة الأصلية: مكتوب فعلاً 820 / 90 / 50، والمجموع 960 وليس 1000. على الأرجح خطأ طباعي في الورقة."
         },
         {
           "name": "Platinum/palladium solder, forte",
@@ -710,7 +748,9 @@
             90
           ],
           "unit": "per_1000",
-          "name_ar": "لحام ذهب — 375‰"
+          "note": "Checked on the original sheet: gold + silver + copper = 1000, and the 90 cadmium is added on top. So the finished solder is only 344‰ gold: a solder FOR soldering 375 gold, below 375 itself.",
+          "name_ar": "لحام ذهب — 375‰",
+          "note_ar": "تم التحقق من الورقة الأصلية: ذهب + فضة + نحاس = 1000، والكادميوم 90 يُضاف فوقها. لذلك اللحام النهائي فيه 344‰ ذهب فقط: لحام لِلحم ذهب 375، وهو أقل من 375."
         },
         {
           "name": "Gold solder — 500‰",
@@ -727,7 +767,9 @@
             60
           ],
           "unit": "per_1000",
-          "name_ar": "لحام ذهب — 500‰"
+          "note": "Checked on the original sheet: gold + silver + copper = 1000, and the 60 cadmium is added on top. So the finished solder is only 472‰ gold: a solder FOR soldering 500 gold, below 500 itself.",
+          "name_ar": "لحام ذهب — 500‰",
+          "note_ar": "تم التحقق من الورقة الأصلية: ذهب + فضة + نحاس = 1000، والكادميوم 60 يُضاف فوقها. لذلك اللحام النهائي فيه 472‰ ذهب فقط: لحام لِلحم ذهب 500، وهو أقل من 500."
         },
         {
           "name": "Gold solder — 585‰",
@@ -744,7 +786,9 @@
             30
           ],
           "unit": "per_1000",
-          "name_ar": "لحام ذهب — 585‰"
+          "note": "Checked on the original sheet: it really says 585 / 300 / 125 / 30 = 1040. Gold + silver + copper = 1010 here (probably a misprint), plus the cadmium on top. The finished solder is about 562‰ gold.",
+          "name_ar": "لحام ذهب — 585‰",
+          "note_ar": "تم التحقق من الورقة الأصلية: مكتوب فعلاً 585 / 300 / 125 / 30 = 1040. ذهب + فضة + نحاس = 1010 هنا (على الأرجح خطأ طباعي)، والكادميوم فوقها. اللحام النهائي فيه حوالي 562‰ ذهب."
         },
         {
           "name": "Silver solder, forte",
@@ -1204,7 +1248,7 @@
           "name_ar": "بيوتر (قصدير)"
         },
         {
-          "name": "Bronzo (variant A)",
+          "name": "Bronzo A (aluminium bronze)",
           "components": [
             "Cu",
             "Zn",
@@ -1216,14 +1260,14 @@
             900,
             0,
             0,
-            100,
-            0
+            0,
+            100
           ],
           "unit": "per_1000",
-          "name_ar": "برونز (نوع أ)"
+          "name_ar": "برونز ألمنيوم"
         },
         {
-          "name": "Bronzo (variant B)",
+          "name": "Bronzo B (tin bronze)",
           "components": [
             "Cu",
             "Zn",
@@ -1239,7 +1283,7 @@
             0
           ],
           "unit": "per_1000",
-          "name_ar": "برونز (نوع ب)"
+          "name_ar": "برونز قصدير"
         }
       ],
       "name_ar": "سبائك الإكسسوار"
