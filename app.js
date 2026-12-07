@@ -76,24 +76,29 @@
 
   function badTotalWarningAr(it) {
     var sum = recipeSum(it);
-    var t = 'محظورة: مجموع هذه الوصفة ' + sum + '‰ وليس 1000‰. ';
+    var t = 'مجموع هذه الوصفة ' + sum + '‰ وليس 1000‰. ';
     var i = it.components.indexOf('Au');
     if (i >= 0 && it.ratio[i] > 0) {
       var real = Math.round(1000 * it.ratio[i] / sum);
       t += 'لو خُلطت كما هي تعطي ' + real + '‰ ذهب وليس ' + it.ratio[i] + '‰. ';
     }
-    return t + 'راجعها على الورقة الأصلية قبل الاستعمال.';
+    return t + 'الغرامات أدناه مخلوطة تماماً كما في الورقة.';
+  }
+
+  function realGold(it) {
+    var i = it.components.indexOf('Au');
+    return (i >= 0 && it.ratio[i] > 0) ? Math.round(1000 * it.ratio[i] / recipeSum(it)) : null;
   }
 
   function badTotalWarning(it) {
     var sum = recipeSum(it);
-    var html = 'Blocked: this recipe adds up to ' + sum + '‰, not 1000‰. ';
+    var html = 'This recipe adds up to ' + sum + '‰, not 1000‰. ';
     var i = it.components.indexOf('Au');
     if (i >= 0 && it.ratio[i] > 0) {
       var real = Math.round(1000 * it.ratio[i] / sum);
       html += 'Mixed as written it would give ' + real + '‰ gold, not ' + it.ratio[i] + '‰. ';
     }
-    return html + 'Check it against the original sheet before using it.';
+    return html + 'The grams below are mixed exactly as written on the sheet.';
   }
 
   // ---------- Screens ----------
@@ -111,17 +116,23 @@
     html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
     html += '</button>';
 
-    html += '<button class="hero slim" onclick="location.hash=\'#/karat\'">';
-    html += '<span class="hero-icon">' + iconClass('ti-scale') + '</span>';
-    html += '<span class="hero-text"><span class="hero-title">Karat converter</span><span class="hero-sub"><span lang="ar" dir="rtl">محوّل العيار · رفع أو خفض العيار</span></span></span>';
-    html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
+    html += '<div class="tool-row">';
+    html += '<button class="tool" onclick="location.hash=\'#/karat\'">';
+    html += '<span class="tool-icon">' + iconClass('ti-scale') + '</span>';
+    html += '<span class="tool-text"><span class="tool-title">Karat converter</span><span class="tool-sub" lang="ar" dir="rtl">محوّل العيار</span></span>';
     html += '</button>';
+    html += '<button class="tool" onclick="location.hash=\'#/wire\'">';
+    html += '<span class="tool-icon">' + iconClass('ti-ruler') + '</span>';
+    html += '<span class="tool-text"><span class="tool-title">Wire &amp; Sheet</span><span class="tool-sub" lang="ar" dir="rtl">وزن الأسلاك والصفائح</span></span>';
+    html += '</button>';
+    html += '</div>';
 
     html += '<div class="section-label big">Reference <span class="ar-inline" lang="ar" dir="rtl">المراجع</span></div>';
     html += '<div class="grid">';
     ALLOY_DATA.categories.forEach(function (cat, i) {
       var alt = i % 2 === 1;
-      html += '<button class="card-btn" style="background-image:url(img/' + cat.id + '.jpg)" onclick="location.hash=\'#/category/' + cat.id + '\'">';
+      html += '<button class="card-btn" onclick="location.hash=\'#/category/' + cat.id + '\'">';
+      html += '<span class="card-photo" style="background-image:url(img/' + cat.id + '.jpg)"></span>';
       html += '<span class="card-icon' + (alt ? ' alt' : '') + '">' + iconClass(cat.icon) + '</span>';
       html += '<span class="card-label">' + esc(cat.name) + arLine(cat.name_ar) + '</span>';
       html += '</button>';
@@ -153,11 +164,14 @@
       html += '</table>';
     } else {
       var anyCd = cat.items.some(hasCadmium);
-      if (anyCd) html += '<div class="legend"><span class="tag cd">Cd</span> contains cadmium · فيه كادميوم &nbsp; <span class="tag bad">Check</span> blocked, needs checking · محظورة، تحتاج مراجعة</div>';
+      var anyOff = cat.items.some(badTotal);
+      if (anyCd || anyOff) html += '<div class="legend">' +
+        (anyCd ? '<span class="tag cd">Cd</span> contains cadmium · فيه كادميوم &nbsp; ' : '') +
+        (anyOff ? '<span class="tag real">344‰ Au</span> real gold content · الذهب الفعلي' : '') + '</div>';
       html += '<div class="list">';
       cat.items.forEach(function (it, idx) {
         var tags = '';
-        if (badTotal(it)) tags += '<span class="tag bad">Check</span>';
+        if (badTotal(it)) tags += '<span class="tag real">' + (realGold(it) ? realGold(it) + '‰ Au' : 'Σ ' + recipeSum(it)) + '</span>';
         if (hasCadmium(it)) tags += '<span class="tag cd">Cd</span>';
         html += '<button class="list-row" onclick="location.hash=\'#/item/' + cat.id + '/' + idx + '\'">' +
           '<span class="row-name">' + esc(it.name) + arLine(it.name_ar) + '</span><span class="row-end">' + tags + '<span class="row-arrow">' + iconClass('ti-chevron-right') + '</span></span></button>';
@@ -180,15 +194,20 @@
     if (hasCadmium(it)) html += '<div class="warn-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(CD_WARNING) + arLine(CD_WARNING_AR) + '</span></div>';
 
     if (badTotal(it)) {
-      // Do not calculate grams from a recipe that does not add up: show the sheet values only.
-      html += '<div class="danger-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(badTotalWarning(it)) + arLine(badTotalWarningAr(it)) + '</span></div>';
-      html += '<div class="section-label">As written on the sheet (‰) · كما في الورقة</div><div class="results">';
+      // Checked on Siza's original sheet: the sheet itself does not add up to 1000.
+      // Show the REAL gold content big, then calculate exactly as written.
+      var rg = realGold(it);
+      if (rg) {
+        html += '<div class="real-box"><span class="real-label">Real gold in this solder<span class="ar" lang="ar" dir="rtl">الذهب الفعلي في هذا اللحام</span></span>' +
+          '<span class="real-value">' + rg + '‰</span></div>';
+      }
+      html += '<div class="warn-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(badTotalWarning(it)) + arLine(badTotalWarningAr(it)) + '</span></div>';
+      html += '<div class="section-label">As written on the sheet (‰) · كما في الورقة</div><div class="results sheet-vals">';
       it.components.forEach(function (c, i) {
         html += '<div class="result-row">' + compLabel(c) + '<span class="comp-amount">' + it.ratio[i] + '</span></div>';
       });
       html += '<div class="result-row total"><span class="comp-name"><span class="sym">Total</span><span class="ar" lang="ar" dir="rtl">المجموع</span></span><span class="comp-amount">' + recipeSum(it) + '</span></div></div>';
-      app.innerHTML = html;
-      return;
+      html += '<div class="section-label">In grams · بالغرام</div>';
     }
 
     html += '<label class="field-label" for="wt">Target weight (g) · <span lang="ar" dir="rtl">الوزن المطلوب (غ)</span></label>';
@@ -286,6 +305,140 @@
     compute();
   }
 
+  // ---------- Wire & Sheet ----------
+  // Densities from Siza's Oroplata table (Tableau Dimension-Poids): square, rectangle and sheet rows give
+  // exactly 11.5 / 13.0 / 15.6 / 10.6 g/cm3. (Its round-wire rows come out about 1-2% lighter.)
+  var WIRE_METALS = [
+    { id: '10k', name: '10K', ar: 'عيار 10', d: 11.5 },
+    { id: '14k', name: '14K', ar: 'عيار 14', d: 13.0 },
+    { id: '18k', name: '18K', ar: 'عيار 18', d: 15.6 },
+    { id: '925', name: '925 silver', ar: 'فضة 925', d: 10.6 },
+    { id: 'au', name: 'Fine gold 999', ar: 'ذهب صافي', d: 19.3 },
+    { id: 'ag', name: 'Fine silver 999', ar: 'فضة صافية', d: 10.49 },
+    { id: 'custom', name: 'Other (type density)', ar: 'غيره (أدخل الكثافة)', d: null }
+  ];
+  var WIRE_SHAPES = [
+    { id: 'round', name: 'Round wire', ar: 'سلك دائري' },
+    { id: 'square', name: 'Square wire', ar: 'سلك مربع' },
+    { id: 'rect', name: 'Rectangle wire', ar: 'سلك مستطيل' },
+    { id: 'sheet', name: 'Sheet', ar: 'صفيحة' }
+  ];
+  // Laminage d'un fil carré: square wire side (mm) -> [thickness, width] of the strip after rolling (mm)
+  var ROLLING = [
+    { s: 4.0, rows: [[2.8, 4.4], [2.2, 4.7], [1.6, 4.95], [1.4, 5.1], [0.6, 5.5], [0.3, 5.9]] },
+    { s: 3.5, rows: [[2.0, 4.2], [1.2, 4.8], [0.8, 5.1], [0.3, 5.9]] },
+    { s: 3.0, rows: [[1.7, 3.7], [1.0, 4.2], [0.6, 4.6]] },
+    { s: 2.8, rows: [[2.2, 3.1], [1.6, 3.4], [1.1, 3.8], [0.7, 4.1], [0.4, 4.4]] },
+    { s: 2.5, rows: [[1.8, 2.8], [1.1, 3.4], [0.8, 3.7], [0.3, 4.3]] },
+    { s: 2.0, rows: [[1.3, 2.5], [0.9, 2.8], [0.5, 3.4]] },
+    { s: 1.8, rows: [[1.0, 2.5], [0.7, 2.8], [0.4, 3.1]] },
+    { s: 1.5, rows: [['1.2 / 1.1', 1.6], [0.8, 2.0], [0.3, 2.4]] },
+    { s: 1.2, rows: [[0.8, 1.5], [0.6, 1.8]] },
+    { s: 1.0, rows: [[0.7, 1.2], [0.5, 1.5], [0.3, 1.9]] },
+    { s: 0.8, rows: [[0.6, 0.9], [0.4, 1.1]] }
+  ];
+  var wireState = { metal: '18k', shape: 'round', custom: '' };
+
+  function wireTabs(active) {
+    return '<div class="seg">' +
+      '<button class="' + (active === 'weight' ? 'on' : '') + '" onclick="location.hash=\'#/wire\'">Weight <span lang="ar" dir="rtl">الوزن</span></button>' +
+      '<button class="' + (active === 'rolling' ? 'on' : '') + '" onclick="location.hash=\'#/wire/rolling\'">Rolling <span lang="ar" dir="rtl">الترقيق</span></button>' +
+      '</div>';
+  }
+
+  function renderWire(tab) {
+    var html = renderBackRow('Wire & Sheet', '#/', 'وزن الأسلاك والصفائح');
+    html += wireTabs(tab);
+    if (tab === 'rolling') { app.innerHTML = html + rollingHtml(); return; }
+
+    html += '<label class="field-label" for="wm">Metal · <span lang="ar" dir="rtl">المعدن</span></label><select id="wm">' +
+      WIRE_METALS.map(function (m) { return '<option value="' + m.id + '"' + (m.id === wireState.metal ? ' selected' : '') + '>' + esc(m.name) + (m.d ? ' · ' + m.d : '') + ' · ' + m.ar + '</option>'; }).join('') + '</select>';
+    html += '<div id="wcustom" class="hidden"><label class="field-label" for="wd">Density (g/cm³) · <span lang="ar" dir="rtl">الكثافة</span></label><input type="number" id="wd" inputmode="decimal" step="0.01" placeholder="e.g. 16.5" value="' + esc(wireState.custom) + '"></div>';
+    html += '<label class="field-label" for="ws">Shape · <span lang="ar" dir="rtl">الشكل</span></label><select id="ws">' +
+      WIRE_SHAPES.map(function (s) { return '<option value="' + s.id + '"' + (s.id === wireState.shape ? ' selected' : '') + '>' + s.name + ' · ' + s.ar + '</option>'; }).join('') + '</select>';
+    html += '<div class="dims">' +
+      '<div id="f1"><label class="field-label" for="d1"></label><input type="number" id="d1" inputmode="decimal" step="0.05" value="1"></div>' +
+      '<div id="f2"><label class="field-label" for="d2"></label><input type="number" id="d2" inputmode="decimal" step="0.05" value="2"></div>' +
+      '</div>';
+    html += '<div class="dims">' +
+      '<div id="f3"><label class="field-label" for="d3"></label><input type="number" id="d3" inputmode="decimal" step="1" value="10"></div>' +
+      '<div id="f4"><label class="field-label" for="d4"></label><input type="number" id="d4" inputmode="decimal" step="1" value="5"></div>' +
+      '</div>';
+    html += '<div class="results" id="wres"></div>';
+    html += '<div class="hint">Densities for 10K / 14K / 18K / 925 come from your Oroplata table (Tableau Dimension-Poids). ' +
+      'For any other alloy pick "Other" and type its density.' +
+      arLine('كثافات عيار 10 / 14 / 18 / 925 من جدول Oroplata. لأي سبيكة أخرى اختر «غيره» وأدخل الكثافة.') + '</div>';
+    app.innerHTML = html;
+
+    var g = function (id) { return document.getElementById(id); };
+    function setLabel(id, en, ar) { g(id).querySelector('label').innerHTML = en + ' · <span lang="ar" dir="rtl">' + ar + '</span>'; }
+
+    function layout() {
+      var sh = g('ws').value;
+      g('f2').classList.toggle('hidden', !(sh === 'rect' || sh === 'sheet'));
+      g('f4').classList.toggle('hidden', sh !== 'sheet');
+      g('wcustom').classList.toggle('hidden', g('wm').value !== 'custom');
+      if (sh === 'round') { setLabel('f1', 'Diameter (mm)', 'القطر (مم)'); }
+      if (sh === 'square') { setLabel('f1', 'Side (mm)', 'الضلع (مم)'); }
+      if (sh === 'rect') { setLabel('f1', 'Thickness (mm)', 'السماكة (مم)'); setLabel('f2', 'Width (mm)', 'العرض (مم)'); }
+      if (sh === 'sheet') { setLabel('f1', 'Thickness (mm)', 'السماكة (مم)'); setLabel('f2', 'Thickness 2 (unused)', ''); }
+      if (sh === 'sheet') {
+        g('f2').classList.add('hidden');
+        setLabel('f3', 'Length (cm)', 'الطول (سم)'); setLabel('f4', 'Width (cm)', 'العرض (سم)');
+      } else {
+        setLabel('f3', 'Length (cm)', 'الطول (سم)');
+      }
+    }
+
+    function compute() {
+      wireState.metal = g('wm').value; wireState.shape = g('ws').value; wireState.custom = g('wd').value;
+      var m = WIRE_METALS.filter(function (x) { return x.id === wireState.metal; })[0];
+      var dens = m.d || parseFloat(g('wd').value) || 0;
+      var sh = wireState.shape;
+      var a = parseFloat(g('d1').value) || 0, b = parseFloat(g('d2').value) || 0;
+      var len = parseFloat(g('d3').value) || 0, wid = parseFloat(g('d4').value) || 0;
+      var box = g('wres');
+      if (!dens) { box.innerHTML = '<div class="empty">Type the density · أدخل الكثافة</div>'; return; }
+      var rows = '';
+      if (sh === 'sheet') {
+        var perCm2 = (a / 10) * dens;              // g per cm2 of sheet
+        var total = perCm2 * len * wid;
+        rows += '<div class="result-row big">' + lbl('Weight', 'الوزن') + '<span class="comp-amount">' + round(total) + ' g</span></div>';
+        rows += '<div class="result-row">' + lbl('Per cm²', 'لكل سم²') + '<span class="comp-amount">' + perCm2.toFixed(3) + ' g</span></div>';
+      } else {
+        var area = sh === 'round' ? Math.PI * Math.pow(a / 20, 2) : sh === 'square' ? Math.pow(a / 10, 2) : (a / 10) * (b / 10); // cm2
+        var perCm = area * dens;                    // g per cm of wire
+        rows += '<div class="result-row big">' + lbl('Weight', 'الوزن') + '<span class="comp-amount">' + round(perCm * len) + ' g</span></div>';
+        rows += '<div class="result-row">' + lbl('Per cm', 'لكل سم') + '<span class="comp-amount">' + perCm.toFixed(3) + ' g</span></div>';
+        if (perCm > 0) rows += '<div class="result-row">' + lbl('Length for 1 g', 'الطول لكل 1 غ') + '<span class="comp-amount">' + round(1 / perCm) + ' cm</span></div>';
+      }
+      rows += '<div class="result-row">' + lbl('Density used', 'الكثافة المستعملة') + '<span class="comp-amount">' + dens + '</span></div>';
+      box.innerHTML = rows;
+    }
+    function lbl(en, ar) { return '<span class="comp-name"><span class="sym">' + en + '</span><span class="ar" lang="ar" dir="rtl">' + ar + '</span></span>'; }
+
+    ['wm', 'ws'].forEach(function (id) { g(id).addEventListener('change', function () { layout(); compute(); }); });
+    ['wd', 'd1', 'd2', 'd3', 'd4'].forEach(function (id) { g(id).addEventListener('input', compute); });
+    layout(); compute();
+  }
+
+  function rollingHtml() {
+    var html = '<div class="hint" style="margin:0 0 14px">Rolling a square wire flat: the strip you get. Thickness and width from your Laminage table; ' +
+      'the length factor is calculated (the metal volume stays the same).' +
+      arLine('ترقيق سلك مربع: الشريط الناتج. السماكة والعرض من جدول Laminage، ومُعامل الطول محسوب (حجم المعدن لا يتغير).') + '</div>';
+    ROLLING.forEach(function (r) {
+      html += '<div class="roll-card"><div class="roll-head">' + r.s.toFixed(1) + ' × ' + r.s.toFixed(1) + ' mm<span lang="ar" dir="rtl">سلك مربع</span></div>' +
+        '<table class="roll-table"><tr><th>Thickness<i>السماكة</i></th><th>Width<i>العرض</i></th><th>Length ×<i>الطول ×</i></th></tr>';
+      r.rows.forEach(function (row) {
+        var t = typeof row[0] === 'number' ? row[0] : 1.15; // "1.2 / 1.1" on the sheet
+        var factor = (r.s * r.s) / (t * row[1]);
+        html += '<tr><td>' + row[0] + ' mm</td><td>' + row[1] + ' mm</td><td>× ' + factor.toFixed(1) + '</td></tr>';
+      });
+      html += '</table></div>';
+    });
+    return html;
+  }
+
   // ---------- Router ----------
 
   function route() {
@@ -298,6 +451,7 @@
     if (parts.length === 0) return renderHome();
     if (parts[0] === 'pickcalc') return renderPickCalc();
     if (parts[0] === 'karat') return renderKarat();
+    if (parts[0] === 'wire') return renderWire(parts[1] === 'rolling' ? 'rolling' : 'weight');
     if (parts[0] === 'category' && parts[1]) return renderCategory(parts[1]);
     if (parts[0] === 'item' && parts[1] && parts[2] !== undefined) return renderItem(parts[1], parseInt(parts[2], 10));
     renderHome();

@@ -228,3 +228,54 @@ table.ref-table th i { display: block; font-style: normal; font-family: "Geeza P
 .hero .hero-sub span[lang="ar"] { font-family: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", sans-serif; font-weight: 600; color: #e8d3a6; }
 .result-row.big .comp-name, #kres .comp-name { flex-direction: column; gap: 2px; }
 #kres .comp-name .ar { font-size: 13px; }
+
+/* ---------- Tools row on Home (Karat + Wire) ---------- */
+.tool-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; flex: none; }
+.tool {
+  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; cursor: pointer; text-align: left; color: var(--text);
+  background: rgba(24, 20, 16, .55); border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.tool:active { transform: scale(.98); }
+.tool .tool-icon { font-size: 28px; color: var(--gold-hi); display: flex; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(242,199,102,.35)); }
+.tool .tool-text { display: flex; flex-direction: column; min-width: 0; }
+.tool .tool-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.tool .tool-sub { font-family: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", sans-serif; font-size: 12px; font-weight: 600; color: #e8d3a6; margin-top: 2px; text-align: left; }
+
+/* ---------- Home: see-through buttons and cards, more drama ---------- */
+#app.home .hero { background: linear-gradient(100deg, rgba(120, 82, 22, .38), rgba(40, 30, 16, .5) 55%, rgba(24, 20, 16, .45)); }
+#app.home .card-btn { background-color: transparent; background-image: none !important; border-color: rgba(217,164,65,.3); }
+#app.home .card-btn .card-photo { position: absolute; inset: 0; background: center / cover no-repeat; opacity: .78; z-index: 0; }
+.card-btn .card-photo { position: absolute; inset: 0; background: center / cover no-repeat; }
+#app.home .card-btn::before { z-index: 1; background: linear-gradient(90deg, rgba(10,9,8,.7) 0%, rgba(10,9,8,.3) 50%, rgba(10,9,8,0) 80%), linear-gradient(0deg, rgba(10,9,8,.6), rgba(10,9,8,0) 55%); }
+#app.home .card-btn > .card-icon, #app.home .card-btn > .card-label { position: relative; z-index: 2; }
+
+/* ---------- Segmented tabs ---------- */
+.seg { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); margin-bottom: 18px; }
+.seg button { flex: 1; border: none; background: transparent; color: var(--text-secondary); font-size: 15px; font-weight: 700; padding: 11px 6px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+.seg button span { font-family: "Geeza Pro", "SF Arabic", sans-serif; font-weight: 600; margin-left: 4px; }
+.seg button.on { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1a1208; box-shadow: 0 4px 16px rgba(217,164,65,.35); }
+.hidden { display: none !important; }
+.dims { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dims > div:only-child, .dims > div:not(.hidden):only-of-type { grid-column: span 2; }
+
+/* ---------- Real gold content (solders whose sheet total isn't 1000) ---------- */
+.tag.real { background: rgba(242,199,102,.14); color: var(--gold-hi); border: 1px solid rgba(242,199,102,.4); }
+.real-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; margin-bottom: 14px; border-radius: var(--radius);
+  background: linear-gradient(100deg, rgba(120,82,22,.45), rgba(24,20,16,.85)); border: 1px solid rgba(242,199,102,.5); box-shadow: 0 0 20px rgba(217,164,65,.2); }
+.real-box .real-label { display: flex; flex-direction: column; gap: 3px; font-size: 15px; font-weight: 700; }
+.real-box .real-label .ar { font-size: 13px; }
+.real-box .real-value { font-size: 40px; font-weight: 800; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.results.sheet-vals .comp-amount { color: var(--text); font-size: 18px; }
+
+/* ---------- Rolling table ---------- */
+.roll-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+.roll-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 18px; font-weight: 800; color: var(--gold-hi); background: rgba(217,164,65,.08); border-bottom: 1px solid var(--border-soft); }
+.roll-head span { font-family: "Geeza Pro", "SF Arabic", sans-serif; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+table.roll-table { width: 100%; border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+table.roll-table th, table.roll-table td { padding: 10px 16px; text-align: right; border-bottom: 1px solid var(--border-soft); }
+table.roll-table th:first-child, table.roll-table td:first-child { text-align: left; }
+table.roll-table tr:last-child td { border-bottom: none; }
+table.roll-table th { font-size: 11.5px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+table.roll-table th i { display: block; font-style: normal; font-family: "Geeza Pro", "SF Arabic", sans-serif; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+table.roll-table td:last-child { color: var(--gold-hi); font-weight: 700; }
