@@ -915,7 +915,7 @@
           "name": "Cu",
           "melting_C": 1085,
           "boiling_C": 2562,
-          "density_g_cm3": 8.9
+          "density_g_cm3": 8.96
         },
         {
           "name": "Pt",
@@ -939,7 +939,7 @@
           "name": "Ru",
           "melting_C": 2334,
           "boiling_C": 4150,
-          "density_g_cm3": 12.37
+          "density_g_cm3": 12.45
         },
         {
           "name": "Pd",
@@ -950,14 +950,14 @@
         {
           "name": "Al",
           "melting_C": 660,
-          "boiling_C": 2470,
+          "boiling_C": 2519,
           "density_g_cm3": 2.7
         },
         {
           "name": "Fe",
           "melting_C": 1538,
           "boiling_C": 2862,
-          "density_g_cm3": 7.85
+          "density_g_cm3": 7.87
         },
         {
           "name": "Hg",
@@ -981,7 +981,7 @@
           "name": "Sn",
           "melting_C": 232,
           "boiling_C": 2602,
-          "density_g_cm3": 7.29
+          "density_g_cm3": 7.27
         },
         {
           "name": "Cd",

@@ -31,14 +31,14 @@
   "metal_properties": {
     "components": ["metal", "melting_C", "boiling_C", "density_g_cm3"],
     "data": [
-      ["Au",1064,2856,19.30],["Ag",962,2162,10.50],["Cu",1085,2562,8.90],
+      ["Au",1064,2856,19.30],["Ag",962,2162,10.50],["Cu",1085,2562,8.96],
       ["Pt",1768,3825,21.45],["Ir",2446,4428,22.56],["Rh",1964,3695,12.40],
-      ["Ru",2334,4150,12.37],["Pd",1555,2963,12.02],["Al",660,2470,2.70],
-      ["Fe",1538,2862,7.85],["Hg",-38.8,357,13.53],["Ni",1455,2913,8.90],
-      ["Pb",327,1749,11.34],["Sn",232,2602,7.29],["Cd",321,767,8.65],
+      ["Ru",2334,4150,12.45],["Pd",1555,2963,12.02],["Al",660,2519,2.70],
+      ["Fe",1538,2862,7.87],["Hg",-38.8,357,13.53],["Ni",1455,2913,8.90],
+      ["Pb",327,1749,11.34],["Sn",232,2602,7.27],["Cd",321,767,8.65],
       ["Zn",420,907,7.14]
     ],
-    "note": "Corrected Dec 2026 to CRC Handbook values (rounded). The book had mercury melting at +38.9 (it is -38.8 C) and several old boiling points."
+    "note": "Checked 7 Dec 2026 against ASM International (melting/boiling) and the Wikipedia data pages citing CRC (density), rounded. The book had mercury melting at +38.9 (it is -38.8 C) and several old boiling points."
   },
   "gold_alloys_by_karat": {
     "750": {

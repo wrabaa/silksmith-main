@@ -39,7 +39,7 @@ Edit `data.js` directly (or edit `alloy_data_source.json` + rerun `build_data.py
 - **Recipes with cadmium** carry a `Cd` tag and a fume warning.
 
 ## Metal properties
-Corrected Dec 2026 to CRC Handbook values (rounded). The book had mercury melting at +38.9 °C (it is −38.8 °C) and several old boiling points.
+Checked 7 Dec 2026 against ASM International (melting/boiling points) and CRC-based density tables. The book had mercury melting at +38.9 °C (it is −38.8 °C) and several old boiling points.
 
 ## Flagged for verification
 Two entries were unclear on the original source photos — flagged in-app as a banner on their category screen:
