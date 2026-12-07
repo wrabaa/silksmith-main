@@ -440,7 +440,7 @@
   }
 
   // Categories that already have their own big page banner (img/banner_<id>.jpg)
-  var CATEGORY_BANNERS = ['gold_alloys', 'silver_alloys'];
+  var CATEGORY_BANNERS = ['gold_alloys', 'silver_alloys', 'solders', 'casting_fluxes', 'metal_properties', 'costume_alloys'];
 
   // ---------- Router ----------
 
