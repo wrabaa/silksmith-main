@@ -308,3 +308,5 @@ body.inner::before {
 @media (min-width: 520px) { body.inner::before { left: 50%; width: 520px; transform: translateX(-50%); } }
 
 body.inner #app { position: relative; z-index: 1; }
+/* keep text readable over bright banners */
+body.inner .field-label, body.inner .item-title, body.inner .section-label, body.inner .screen-title-wrap .ar-line, body.inner .hint { text-shadow: 0 1px 8px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
