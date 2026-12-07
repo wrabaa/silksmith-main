@@ -385,7 +385,7 @@
           "unit": "per_1000"
         },
         {
-          "name": "Yellow gold 750 (dense) — density 16.9 g/cm³",
+          "name": "Yellow gold 750 (dense) — sheet density 16.9 g/cm³",
           "components": [
             "Au",
             "Ag",
@@ -400,10 +400,11 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "note": "Density doubtful: the sheet says 16.9 g/cm³, but this recipe works out to about 15.7. No 18k alloy of these metals reaches 16.9. Check the original photo."
         },
         {
-          "name": "Red gold 750 (dense) — density 16.7 g/cm³",
+          "name": "Red gold 750 (dense) — sheet density 16.7 g/cm³",
           "components": [
             "Au",
             "Ag",
@@ -418,10 +419,11 @@
             167,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "note": "Density doubtful: the sheet says 16.7 g/cm³, but this recipe works out to about 15.0. No 18k alloy of these metals reaches 16.7. Check the original photo."
         },
         {
-          "name": "White gold 750 (dense) — density 16.5 g/cm³",
+          "name": "White gold 750 (dense) — sheet density 16.5 g/cm³",
           "components": [
             "Au",
             "Ag",
@@ -436,7 +438,8 @@
             25,
             195
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "note": "Density doubtful: the sheet says 16.5 g/cm³, but this recipe works out to about 14.1. No 18k alloy of these metals reaches 16.5. Check the original photo."
         }
       ]
     },

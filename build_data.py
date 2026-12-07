@@ -55,7 +55,15 @@ for key, ratio in og.items():
     if key == "components":
         continue
     density = ratio[-1]
-    gold_items.append(item(f"{og_labels.get(key,key)} \u2014 density {density} g/cm\u00b3", comps_og[:-1], ratio[:-1]))
+    # Check the sheet's density with the mixing rule (1 / sum(weight share / metal density)).
+    rho = {r[0]: r[3] for r in src["metal_properties"]["data"]}
+    parts = [(c, w) for c, w in zip(comps_og[:-1], ratio[:-1]) if w]
+    calc = sum(w for _, w in parts) / sum(w / rho[c] for c, w in parts)
+    note = None
+    if abs(calc - density) > 0.3:
+        note = (f"Density doubtful: the sheet says {density} g/cm\u00b3, but this recipe works out to about {calc:.1f}. "
+                f"No 18k alloy of these metals reaches {density}. Check the original photo.")
+    gold_items.append(item(f"{og_labels.get(key,key)} \u2014 sheet density {density} g/cm\u00b3", comps_og[:-1], ratio[:-1], note=note))
 
 categories.append({"id": "gold_alloys", "name": "Gold Alloys", "icon": "ti-bars", "type": "calculator", "items": gold_items})
 

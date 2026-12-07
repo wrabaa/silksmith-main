@@ -22,6 +22,7 @@
 Until then, the app **blocks** these 5 (no gram calculation, shows the real gold content they would give).
 
 ### Also to check on the photos (found 7 Dec)
+- **The 3 "dense" 18k alloys**: the sheet densities (16.5–16.9) are impossible for these metals; the recipes work out to 14.1–15.7 g/cm³. The app shows a warning note.
 - **Red gold 750 (dense)**: 167‰ nickel and no silver. Nickel whitens gold, so a column is probably shifted.
 - **Platinum/palladium solder**: has Au, Pt, Ag but no Pd. The Pt column may really be Pd.
 
