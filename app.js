@@ -75,7 +75,7 @@
 
     html += '<button class="hero slim" onclick="location.hash=\'#/karat\'">';
     html += '<span class="hero-icon">' + iconClass('ti-scale') + '</span>';
-    html += '<span class="hero-text"><span class="hero-title">Karat converter</span><span class="hero-sub">Raise or lower the karat of a piece of gold</span></span>';
+    html += '<span class="hero-text"><span class="hero-title">Karat converter</span><span class="hero-sub">Raise or lower the karat of gold</span></span>';
     html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
     html += '</button>';
 
@@ -255,6 +255,7 @@
 
     window.scrollTo(0, 0);
     document.body.classList.toggle('inner', parts.length > 0);
+    app.classList.toggle('home', parts.length === 0);
     if (parts.length === 0) return renderHome();
     if (parts[0] === 'pickcalc') return renderPickCalc();
     if (parts[0] === 'karat') return renderKarat();
