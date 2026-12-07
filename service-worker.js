@@ -1,5 +1,5 @@
 // Bump CACHE_NAME on every release so phones pick up the new version.
-const CACHE_NAME = 'silksmith-v2';
+const CACHE_NAME = 'silksmith-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,14 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon-180.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './img/bg-pour.jpg',
+  './img/gold_alloys.jpg',
+  './img/silver_alloys.jpg',
+  './img/solders.jpg',
+  './img/casting_fluxes.jpg',
+  './img/metal_properties.jpg',
+  './img/costume_alloys.jpg'
 ];
 
 self.addEventListener('install', function (event) {

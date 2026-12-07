@@ -5,7 +5,8 @@ Alloy, solder, and casting flux reference with a live gram calculator, built as 
 
 ## Files
 - `index.html` — app shell
-- `style.css` — beige/champagne theme (all colors are CSS variables at the top — easy to reskin later)
+- `style.css` — black & gold theme (Dec 2026; all colours are CSS variables at the top)
+- `img/` — molten-pour background and the 6 category photos (compressed, cached offline)
 - `data.js` — all alloy/solder/flux/metal data, categorized (`ALLOY_DATA` global)
 - `app.js` — routing, calculator and karat converter, no framework, no build step
 - `icons.js` — the few Tabler icons the app uses, embedded as SVG so they work offline (MIT, see `icons/TABLER-LICENSE.txt`)

@@ -2,8 +2,8 @@
   "categories": [
     {
       "id": "gold_alloys",
-      "name": "Gold alloys",
-      "icon": "ti-circle-filled",
+      "name": "Gold Alloys",
+      "icon": "ti-bars",
       "type": "calculator",
       "items": [
         {
@@ -442,8 +442,8 @@
     },
     {
       "id": "silver_alloys",
-      "name": "Silver alloys",
-      "icon": "ti-circle-filled",
+      "name": "Silver Alloys",
+      "icon": "ti-bars",
       "type": "calculator",
       "items": [
         {
@@ -864,7 +864,7 @@
     },
     {
       "id": "casting_fluxes",
-      "name": "Casting fluxes",
+      "name": "Casting Fluxes",
       "icon": "ti-flask",
       "type": "calculator",
       "items": [
@@ -895,8 +895,8 @@
     },
     {
       "id": "metal_properties",
-      "name": "Metal properties",
-      "icon": "ti-thermometer",
+      "name": "Metal Properties",
+      "icon": "ti-atom",
       "type": "reference",
       "items": [
         {
@@ -999,8 +999,8 @@
     },
     {
       "id": "costume_alloys",
-      "name": "Costume alloys",
-      "icon": "ti-atom",
+      "name": "Costume Alloys",
+      "icon": "ti-stack",
       "type": "calculator",
       "items": [
         {

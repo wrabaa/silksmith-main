@@ -64,26 +64,26 @@
     var html = '';
     html += '<div class="header">';
     html += '<img src="icons/icon-192.png" alt="">';
-    html += '<div class="titles"><span class="app-name">SilkSmith</span><span class="app-by">by Wassim Rabaa</span></div>';
+    html += '<div class="titles"><span class="app-name"><b>Silk</b>Smith</span><span class="app-by">by Wassim Rabaa</span></div>';
     html += '</div>';
 
     html += '<button class="hero" onclick="location.hash=\'#/pickcalc\'">';
     html += '<span class="hero-icon">' + iconClass('ti-calculator') + '</span>';
-    html += '<span class="hero-text"><span class="hero-title">Calculator</span><span class="hero-sub">Get exact gram amounts</span></span>';
+    html += '<span class="hero-text"><span class="hero-title">Alloy Calculator</span><span class="hero-sub">Get exact gram amounts</span></span>';
     html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
     html += '</button>';
 
-    html += '<button class="hero" onclick="location.hash=\'#/karat\'">';
+    html += '<button class="hero slim" onclick="location.hash=\'#/karat\'">';
     html += '<span class="hero-icon">' + iconClass('ti-scale') + '</span>';
     html += '<span class="hero-text"><span class="hero-title">Karat converter</span><span class="hero-sub">Raise or lower the karat of a piece of gold</span></span>';
     html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
     html += '</button>';
 
-    html += '<div class="section-label">Reference</div>';
+    html += '<div class="section-label big">Reference</div>';
     html += '<div class="grid">';
     ALLOY_DATA.categories.forEach(function (cat, i) {
       var alt = i % 2 === 1;
-      html += '<button class="card-btn" onclick="location.hash=\'#/category/' + cat.id + '\'">';
+      html += '<button class="card-btn" style="background-image:url(img/' + cat.id + '.jpg)" onclick="location.hash=\'#/category/' + cat.id + '\'">';
       html += '<span class="card-icon' + (alt ? ' alt' : '') + '">' + iconClass(cat.icon) + '</span>';
       html += '<span class="card-label">' + esc(cat.name) + '</span>';
       html += '</button>';
@@ -254,6 +254,7 @@
     var parts = hash.replace(/^#\//, '').split('/').filter(Boolean);
 
     window.scrollTo(0, 0);
+    document.body.classList.toggle('inner', parts.length > 0);
     if (parts.length === 0) return renderHome();
     if (parts[0] === 'pickcalc') return renderPickCalc();
     if (parts[0] === 'karat') return renderKarat();

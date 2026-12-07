@@ -57,7 +57,7 @@ for key, ratio in og.items():
     density = ratio[-1]
     gold_items.append(item(f"{og_labels.get(key,key)} \u2014 density {density} g/cm\u00b3", comps_og[:-1], ratio[:-1]))
 
-categories.append({"id": "gold_alloys", "name": "Gold alloys", "icon": "ti-circle-filled", "type": "calculator", "items": gold_items})
+categories.append({"id": "gold_alloys", "name": "Gold Alloys", "icon": "ti-bars", "type": "calculator", "items": gold_items})
 
 # --- Silver alloys ---
 sa = src["silver_alloys"]
@@ -66,7 +66,7 @@ silver_items = [
     item("Silver 800", comps_sa, sa["800"]),
     item("Sterling silver 925", comps_sa, sa["925_standard"]),
 ]
-categories.append({"id": "silver_alloys", "name": "Silver alloys", "icon": "ti-circle-filled", "type": "calculator", "items": silver_items,
+categories.append({"id": "silver_alloys", "name": "Silver Alloys", "icon": "ti-bars", "type": "calculator", "items": silver_items,
                     "note": sa.get("925_repair_UNVERIFIED")})
 
 # --- Solders ---
@@ -133,12 +133,12 @@ for label, recipe in practical["casting_fluxes"].items():
         ratio.append(v)
     flux_items.append(item(label.replace("_", " "), comps, ratio, unit="grams", note=note))
 
-categories.append({"id": "casting_fluxes", "name": "Casting fluxes", "icon": "ti-flask", "type": "calculator", "items": flux_items})
+categories.append({"id": "casting_fluxes", "name": "Casting Fluxes", "icon": "ti-flask", "type": "calculator", "items": flux_items})
 
 # --- Metal properties (reference only, no calculator) ---
 mp = src["metal_properties"]
 mp_items = [{"name": row[0], "melting_C": row[1], "boiling_C": row[2], "density_g_cm3": row[3]} for row in mp["data"]]
-categories.append({"id": "metal_properties", "name": "Metal properties", "icon": "ti-thermometer", "type": "reference", "items": mp_items})
+categories.append({"id": "metal_properties", "name": "Metal Properties", "icon": "ti-atom", "type": "reference", "items": mp_items})
 
 # --- Costume alloys ---
 ca = src["non_precious_costume_alloys"]
@@ -154,7 +154,7 @@ for key, ratio in ca.items():
         continue
     costume_items.append(item(ca_labels.get(key, key), comps_ca, ratio))
 
-categories.append({"id": "costume_alloys", "name": "Costume alloys", "icon": "ti-atom", "type": "calculator", "items": costume_items})
+categories.append({"id": "costume_alloys", "name": "Costume Alloys", "icon": "ti-stack", "type": "calculator", "items": costume_items})
 
 out = {
     "categories": categories,
