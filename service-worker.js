@@ -1,5 +1,5 @@
 // Bump CACHE_NAME on every release so phones pick up the new version.
-const CACHE_NAME = 'silksmith-v20';
+const CACHE_NAME = 'silksmith-v21';
 const ASSETS = [
   './',
   './index.html',

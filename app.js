@@ -227,6 +227,10 @@
         var grams = sum > 0 ? (r / sum) * wt : 0;
         rows += '<div class="result-row">' + compLabel(c) + '<span class="comp-amount">' + round(grams) + ' g</span></div>';
       });
+      (it.extras || []).forEach(function (x) {
+        var amt = x[1] === 'pinch' ? 'a pinch · رشّة' : esc(x[1]);
+        rows += '<div class="result-row">' + compLabel(x[0]) + '<span class="comp-amount extra">' + amt + '</span></div>';
+      });
       box.innerHTML = rows || '<div class="empty">No components to show · لا مكونات</div>';
     }
 

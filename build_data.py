@@ -138,14 +138,17 @@ flux_items = []
 for label, recipe in practical["casting_fluxes"].items():
     comps = []
     ratio = []
-    note = None
+    extras = []  # ingredients given as text, e.g. "Ammonium chloride: pinch" (not scaled by weight)
     for k, v in recipe.items():
         if isinstance(v, str):
-            note = f"{nice(k)}: {v}"
+            extras.append([nice(k), v])
             continue
         comps.append(nice(k))
         ratio.append(v)
-    flux_items.append(item(label.replace("_", " "), comps, ratio, unit="grams", note=note))
+    it = item(label.replace("_", " "), comps, ratio, unit="grams")
+    if extras:
+        it["extras"] = extras
+    flux_items.append(it)
 
 categories.append({"id": "casting_fluxes", "name": "Casting Fluxes", "icon": "ti-flask", "type": "calculator", "items": flux_items})
 
@@ -189,8 +192,7 @@ for cat in categories:
 # --- Arabic: every category, note and recipe name (fails loudly if one is missing) ---
 for cat in categories:
     cat["name_ar"] = ar_names.CATEGORIES[cat["id"]]
-    if cat.get("note"):
-        cat["note_ar"] = ar_names.CATEGORY_NOTES[cat["id"]]
+    cat.pop("note", None)
     if cat["type"] == "reference":
         continue
     for it in cat["items"]:

@@ -964,9 +964,7 @@
           "name_ar": "وصفة لحام ذهب (بالغرام) — سريع الذوبان"
         }
       ],
-      "note": "photo layout ambiguous, looked like two merged recipes — 18kt: 1.25g 18kt gold + 1.0g fine silver, then separately 2.25g 18kt gold + 0.50g fine silver + 0.25g copper; 14kt: 2.0g 14kt gold + 0.5g fine silver. Re-check original page before using.",
-      "name_ar": "اللحام",
-      "note_ar": "ترتيب الصورة غير واضح، يبدو كوصفتين مدموجتين. عيار 18: ‏1.25 غ ذهب عيار 18 + ‏1.0 غ فضة صافية، ثم منفصلة ‏2.25 غ ذهب عيار 18 + ‏0.50 غ فضة صافية + ‏0.25 غ نحاس. عيار 14: ‏2.0 غ ذهب عيار 14 + ‏0.5 غ فضة صافية. راجع الصفحة الأصلية قبل الاستعمال."
+      "name_ar": "اللحام"
     },
     {
       "id": "casting_fluxes",
@@ -996,9 +994,13 @@
             15
           ],
           "unit": "grams",
-          "note": "Ammonium chloride: pinch",
-          "name_ar": "لسبائك فضة لامعة",
-          "note_ar": "نشادر: رشّة"
+          "extras": [
+            [
+              "Ammonium chloride",
+              "pinch"
+            ]
+          ],
+          "name_ar": "لسبائك فضة لامعة"
         }
       ],
       "name_ar": "مساعدات الصهر"
