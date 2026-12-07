@@ -286,3 +286,25 @@ table.roll-table td:last-child { color: var(--gold-hi); font-weight: 700; }
 #app.home .card-btn .card-photo { opacity: .62; }
 #app.home .card-btn { border-color: rgba(217,164,65,.32); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
 #app.home .card-btn::before { background: linear-gradient(90deg, rgba(10,9,8,.55) 0%, rgba(10,9,8,.18) 50%, rgba(10,9,8,0) 80%), linear-gradient(0deg, rgba(10,9,8,.55), rgba(10,9,8,0) 50%); }
+
+/* ---------- Photos inside the Home tool buttons ---------- */
+.hero.photo, .tool.photo { position: relative; overflow: hidden; }
+.hero.photo > *, .tool.photo > * { position: relative; z-index: 2; }
+.hero.photo > .card-photo, .tool.photo > .card-photo { position: absolute; inset: 0; z-index: 0; background: right center / cover no-repeat; opacity: .7; }
+.hero.photo::before, .tool.photo::before { content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(10,9,8,.75) 0%, rgba(10,9,8,.35) 45%, rgba(10,9,8,0) 75%); }
+#app.home .hero.photo { min-height: 84px; }
+#app.home .tool.photo { min-height: 74px; align-items: flex-end; }
+.tool.photo .tool-icon { align-self: flex-start; }
+
+/* ---------- Inner pages: a photo banner at the top that fades into black ---------- */
+body.inner { background: var(--bg); }
+body.inner::before {
+  content: ''; position: fixed; left: 0; right: 0; top: 0; height: 320px; z-index: 0; pointer-events: none;
+  background: var(--banner, none) right center / cover no-repeat; opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.6) 55%, transparent 100%);
+}
+@media (min-width: 520px) { body.inner::before { left: 50%; width: 520px; transform: translateX(-50%); } }
+
+body.inner #app { position: relative; z-index: 1; }

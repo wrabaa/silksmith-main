@@ -110,18 +110,21 @@
     html += '<div class="titles"><span class="app-name"><b>Silk</b>Smith</span><span class="app-by">by Wassim Rabaa</span></div>';
     html += '</div>';
 
-    html += '<button class="hero" onclick="location.hash=\'#/pickcalc\'">';
+    html += '<button class="hero photo" onclick="location.hash=\'#/pickcalc\'">';
+    html += '<span class="card-photo" style="background-image:url(img/tool_calc.jpg)"></span>';
     html += '<span class="hero-icon">' + iconClass('ti-calculator') + '</span>';
     html += '<span class="hero-text"><span class="hero-title">Alloy Calculator</span><span class="hero-sub"><span lang="ar" dir="rtl">حاسبة السبائك · كميات دقيقة بالغرام</span></span></span>';
     html += '<span class="hero-arrow">' + iconClass('ti-chevron-right') + '</span>';
     html += '</button>';
 
     html += '<div class="tool-row">';
-    html += '<button class="tool" onclick="location.hash=\'#/karat\'">';
+    html += '<button class="tool photo" onclick="location.hash=\'#/karat\'">';
+    html += '<span class="card-photo" style="background-image:url(img/tool_karat.jpg)"></span>';
     html += '<span class="tool-icon">' + iconClass('ti-scale') + '</span>';
     html += '<span class="tool-text"><span class="tool-title">Karat converter</span><span class="tool-sub" lang="ar" dir="rtl">محوّل العيار</span></span>';
     html += '</button>';
-    html += '<button class="tool" onclick="location.hash=\'#/wire\'">';
+    html += '<button class="tool photo" onclick="location.hash=\'#/wire\'">';
+    html += '<span class="card-photo" style="background-image:url(img/tool_wire.jpg)"></span>';
     html += '<span class="tool-icon">' + iconClass('ti-ruler') + '</span>';
     html += '<span class="tool-text"><span class="tool-title">Wire &amp; Sheet</span><span class="tool-sub" lang="ar" dir="rtl">وزن الأسلاك والصفائح</span></span>';
     html += '</button>';
@@ -447,6 +450,12 @@
 
     window.scrollTo(0, 0);
     document.body.classList.toggle('inner', parts.length > 0);
+    var banner = null;
+    if (parts[0] === 'pickcalc') banner = 'tool_calc';
+    else if (parts[0] === 'karat') banner = 'tool_karat';
+    else if (parts[0] === 'wire') banner = 'tool_wire';
+    else if ((parts[0] === 'category' || parts[0] === 'item') && findCategory(parts[1])) banner = parts[1];
+    document.body.style.setProperty('--banner', banner ? 'url(img/' + banner + '.jpg)' : 'none');
     app.classList.toggle('home', parts.length === 0);
     if (parts.length === 0) return renderHome();
     if (parts[0] === 'pickcalc') return renderPickCalc();
