@@ -155,9 +155,7 @@
     if (!cat) { renderHome(); return; }
 
     var html = renderBackRow(cat.name, '#/', cat.name_ar);
-    if (cat.note) {
-      html += '<div class="note-banner"><span>Unverified: ' + esc(cat.note) + arLine('غير مؤكد: ' + (cat.note_ar || '')) + '</span></div>';
-    }
+
 
     if (cat.type === 'reference') {
       html += '<table class="ref-table"><tr><th>Metal<i>معدن</i></th><th class="ar-col">عربي</th><th>Melt °C<i>انصهار</i></th><th>Boil °C<i>غليان</i></th><th>g/cm³<i>كثافة</i></th></tr>';
@@ -168,7 +166,7 @@
     } else {
       var anyCd = cat.items.some(hasCadmium);
       var anyOff = cat.items.some(badTotal);
-      if (anyCd || anyOff) html += '<div class="legend">' +
+      if (false) html += '<div class="legend">' +
         (anyCd ? '<span class="tag cd">Cd</span> contains cadmium · فيه كادميوم &nbsp; ' : '') +
         (anyOff ? '<span class="tag real">344‰ Au</span> real gold content · الذهب الفعلي' : '') + '</div>';
       html += '<div class="list">';
@@ -193,8 +191,7 @@
 
     var html = renderBackRow(cat.name, '#/category/' + catId, cat.name_ar);
     html += '<div class="item-title">' + esc(it.name) + arLine(it.name_ar) + '</div>';
-    if (it.note) html += '<div class="note-banner"><span>' + esc(it.note) + arLine(it.note_ar) + '</span></div>';
-    if (hasCadmium(it)) html += '<div class="warn-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(CD_WARNING) + arLine(CD_WARNING_AR) + '</span></div>';
+
 
     if (badTotal(it)) {
       // Checked on Siza's original sheet: the sheet itself does not add up to 1000.
@@ -204,7 +201,7 @@
         html += '<div class="real-box"><span class="real-label">Real gold in this solder<span class="ar" lang="ar" dir="rtl">الذهب الفعلي في هذا اللحام</span></span>' +
           '<span class="real-value">' + rg + '‰</span></div>';
       }
-      html += '<div class="warn-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(badTotalWarning(it)) + arLine(badTotalWarningAr(it)) + '</span></div>';
+
       html += '<div class="section-label">As written on the sheet (‰) · كما في الورقة</div><div class="results sheet-vals">';
       it.components.forEach(function (c, i) {
         html += '<div class="result-row">' + compLabel(c) + '<span class="comp-amount">' + it.ratio[i] + '</span></div>';
