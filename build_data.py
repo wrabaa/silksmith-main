@@ -1,5 +1,6 @@
 import json
 import re
+import ar_names
 
 def nice(key):
     # "fine_gold_g" -> "Fine gold", "powdered_charcoal_g" -> "Powdered charcoal"
@@ -63,7 +64,11 @@ for key, ratio in og.items():
     if abs(calc - density) > 0.3:
         note = (f"Density doubtful: the sheet says {density} g/cm\u00b3, but this recipe works out to about {calc:.1f}. "
                 f"No 18k alloy of these metals reaches {density}. Check the original photo.")
-    gold_items.append(item(f"{og_labels.get(key,key)} \u2014 sheet density {density} g/cm\u00b3", comps_og[:-1], ratio[:-1], note=note))
+    it = item(f"{og_labels.get(key,key)} \u2014 sheet density {density} g/cm\u00b3", comps_og[:-1], ratio[:-1], note=note)
+    it["name_ar"] = ar_names.dense_name(key, density)
+    if note:
+        it["note_ar"] = ar_names.dense_note(density, calc)
+    gold_items.append(it)
 
 categories.append({"id": "gold_alloys", "name": "Gold Alloys", "icon": "ti-bars", "type": "calculator", "items": gold_items})
 
@@ -163,6 +168,19 @@ for key, ratio in ca.items():
     costume_items.append(item(ca_labels.get(key, key), comps_ca, ratio))
 
 categories.append({"id": "costume_alloys", "name": "Costume Alloys", "icon": "ti-stack", "type": "calculator", "items": costume_items})
+
+# --- Arabic: every category, note and recipe name (fails loudly if one is missing) ---
+for cat in categories:
+    cat["name_ar"] = ar_names.CATEGORIES[cat["id"]]
+    if cat.get("note"):
+        cat["note_ar"] = ar_names.CATEGORY_NOTES[cat["id"]]
+    if cat["type"] == "reference":
+        continue
+    for it in cat["items"]:
+        if "name_ar" not in it:
+            it["name_ar"] = ar_names.EXACT[it["name"]]
+        if it.get("note") and "note_ar" not in it:
+            it["note_ar"] = ar_names.NOTES[it["note"]]
 
 out = {
     "categories": categories,

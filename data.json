@@ -24,7 +24,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أحمر، أحمر قوي — 750‰"
         },
         {
           "name": "Red gold — 750‰",
@@ -44,7 +45,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أحمر — 750‰"
         },
         {
           "name": "Pink gold — 750‰",
@@ -64,7 +66,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب زهري — 750‰"
         },
         {
           "name": "Green gold, max green — 750‰",
@@ -84,7 +87,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أخضر، أخضر قوي — 750‰"
         },
         {
           "name": "Green gold — 750‰",
@@ -104,7 +108,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أخضر — 750‰"
         },
         {
           "name": "Yellow gold, English — 750‰",
@@ -124,7 +129,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أصفر إنجليزي — 750‰"
         },
         {
           "name": "Yellow gold — 750‰",
@@ -144,7 +150,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أصفر — 750‰"
         },
         {
           "name": "White gold (Ni/Zn) — 750‰",
@@ -164,7 +171,8 @@
             190,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أبيض (نيكل/زنك) — 750‰"
         },
         {
           "name": "White gold (palladium) — 750‰",
@@ -184,7 +192,8 @@
             0,
             250
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أبيض (بلاديوم) — 750‰"
         },
         {
           "name": "Green gold — 585‰",
@@ -200,7 +209,8 @@
             150,
             30
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أخضر — 585‰"
         },
         {
           "name": "Red gold — 585‰",
@@ -216,7 +226,8 @@
             265,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أحمر — 585‰"
         },
         {
           "name": "Yellow gold — 585‰",
@@ -232,7 +243,8 @@
             180,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أصفر — 585‰"
         },
         {
           "name": "Green gold — 500‰",
@@ -248,7 +260,8 @@
             230,
             40
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أخضر — 500‰"
         },
         {
           "name": "Red gold — 500‰",
@@ -264,7 +277,8 @@
             400,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أحمر — 500‰"
         },
         {
           "name": "Yellow gold — 500‰",
@@ -280,7 +294,8 @@
             260,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أصفر — 500‰"
         },
         {
           "name": "Green gold — 375‰",
@@ -296,7 +311,8 @@
             250,
             75
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أخضر — 375‰"
         },
         {
           "name": "Red gold — 375‰",
@@ -312,7 +328,8 @@
             500,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أحمر — 375‰"
         },
         {
           "name": "Yellow gold — 375‰",
@@ -328,7 +345,8 @@
             375,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أصفر — 375‰"
         },
         {
           "name": "White gold (Ag/Cu/Ni/Zn) — 585‰",
@@ -346,7 +364,8 @@
             65,
             190
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 585‰"
         },
         {
           "name": "White gold (Ag/Cu/Ni/Zn) — 500‰",
@@ -364,7 +383,8 @@
             90,
             200
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 500‰"
         },
         {
           "name": "White gold (Ag/Cu/Ni/Zn) — 375‰",
@@ -382,7 +402,8 @@
             90,
             190
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ذهب أبيض (فضة/نحاس/نيكل/زنك) — 375‰"
         },
         {
           "name": "Yellow gold 750 (dense) — sheet density 16.9 g/cm³",
@@ -401,7 +422,9 @@
             0
           ],
           "unit": "per_1000",
-          "note": "Density doubtful: the sheet says 16.9 g/cm³, but this recipe works out to about 15.7. No 18k alloy of these metals reaches 16.9. Check the original photo."
+          "note": "Density doubtful: the sheet says 16.9 g/cm³, but this recipe works out to about 15.7. No 18k alloy of these metals reaches 16.9. Check the original photo.",
+          "name_ar": "ذهب أصفر 750 (كثيف) — كثافة الورقة 16.9 غ/سم³",
+          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.9 غ/سم³، لكن هذه الوصفة تعطي حوالي 15.7. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.9. راجع الصورة الأصلية."
         },
         {
           "name": "Red gold 750 (dense) — sheet density 16.7 g/cm³",
@@ -420,7 +443,9 @@
             0
           ],
           "unit": "per_1000",
-          "note": "Density doubtful: the sheet says 16.7 g/cm³, but this recipe works out to about 15.0. No 18k alloy of these metals reaches 16.7. Check the original photo."
+          "note": "Density doubtful: the sheet says 16.7 g/cm³, but this recipe works out to about 15.0. No 18k alloy of these metals reaches 16.7. Check the original photo.",
+          "name_ar": "ذهب أحمر 750 (كثيف) — كثافة الورقة 16.7 غ/سم³",
+          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.7 غ/سم³، لكن هذه الوصفة تعطي حوالي 15.0. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.7. راجع الصورة الأصلية."
         },
         {
           "name": "White gold 750 (dense) — sheet density 16.5 g/cm³",
@@ -439,9 +464,12 @@
             195
           ],
           "unit": "per_1000",
-          "note": "Density doubtful: the sheet says 16.5 g/cm³, but this recipe works out to about 14.1. No 18k alloy of these metals reaches 16.5. Check the original photo."
+          "note": "Density doubtful: the sheet says 16.5 g/cm³, but this recipe works out to about 14.1. No 18k alloy of these metals reaches 16.5. Check the original photo.",
+          "name_ar": "ذهب أبيض 750 (كثيف) — كثافة الورقة 16.5 غ/سم³",
+          "note_ar": "الكثافة مشكوك فيها: الورقة تقول 16.5 غ/سم³، لكن هذه الوصفة تعطي حوالي 14.1. لا توجد سبيكة عيار 18 من هذه المعادن تصل إلى 16.5. راجع الصورة الأصلية."
         }
-      ]
+      ],
+      "name_ar": "سبائك الذهب"
     },
     {
       "id": "silver_alloys",
@@ -461,7 +489,8 @@
             200,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "فضة 800"
         },
         {
           "name": "Sterling silver 925",
@@ -475,10 +504,13 @@
             75,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "فضة إسترليني 925"
         }
       ],
-      "note": "photo unclear, looked like ~925 Ag / 50 Cu / 25 Zn — re-check original before using"
+      "note": "photo unclear, looked like ~925 Ag / 50 Cu / 25 Zn — re-check original before using",
+      "name_ar": "سبائك الفضة",
+      "note_ar": "الصورة غير واضحة، تبدو تقريباً 925 فضة / 50 نحاس / 25 زنك. راجع الأصل قبل الاستعمال."
     },
     {
       "id": "solders",
@@ -500,7 +532,8 @@
             100,
             80
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب أخضر/أصفر 750، قوي"
         },
         {
           "name": "Gold solder green/yellow 750, media",
@@ -516,7 +549,8 @@
             80,
             100
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب أخضر/أصفر 750، متوسط"
         },
         {
           "name": "Gold solder green/yellow 750, tenera",
@@ -532,7 +566,8 @@
             40,
             140
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب أخضر/أصفر 750، طري"
         },
         {
           "name": "Gold solder pink/red 750, forte",
@@ -548,7 +583,8 @@
             180,
             70
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب زهري/أحمر 750، قوي"
         },
         {
           "name": "Gold solder pink/red 750, media",
@@ -564,7 +600,8 @@
             140,
             110
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب زهري/أحمر 750، متوسط"
         },
         {
           "name": "Gold solder pink/red 750, tenera",
@@ -580,7 +617,8 @@
             100,
             140
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب زهري/أحمر 750، طري"
         },
         {
           "name": "Gold solder white 750, forte",
@@ -594,7 +632,8 @@
             140,
             60
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب أبيض 750، قوي"
         },
         {
           "name": "Gold solder white 750, tenera",
@@ -608,7 +647,8 @@
             90,
             50
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب أبيض 750، طري"
         },
         {
           "name": "Platinum/palladium solder, forte",
@@ -622,7 +662,8 @@
             800,
             200
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام بلاتين/بلاديوم، قوي"
         },
         {
           "name": "Platinum/palladium solder, media",
@@ -636,7 +677,8 @@
             500,
             500
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام بلاتين/بلاديوم، متوسط"
         },
         {
           "name": "Platinum/palladium solder, tenera",
@@ -650,7 +692,8 @@
             150,
             700
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام بلاتين/بلاديوم، طري"
         },
         {
           "name": "Gold solder — 375‰",
@@ -666,7 +709,8 @@
             245,
             90
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب — 375‰"
         },
         {
           "name": "Gold solder — 500‰",
@@ -682,7 +726,8 @@
             180,
             60
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب — 500‰"
         },
         {
           "name": "Gold solder — 585‰",
@@ -698,7 +743,8 @@
             125,
             30
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام ذهب — 585‰"
         },
         {
           "name": "Silver solder, forte",
@@ -714,7 +760,8 @@
             50,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام فضة، قوي"
         },
         {
           "name": "Silver solder, media",
@@ -730,7 +777,8 @@
             150,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام فضة، متوسط"
         },
         {
           "name": "Silver solder, tenera",
@@ -746,7 +794,8 @@
             100,
             150
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "لحام فضة، طري"
         },
         {
           "name": "Silver solder recipe (grams) — hard",
@@ -758,7 +807,8 @@
             15.0,
             6.0
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام فضة (بالغرام) — قاسي"
         },
         {
           "name": "Silver solder recipe (grams) — medium",
@@ -770,7 +820,8 @@
             15.0,
             7.5
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام فضة (بالغرام) — متوسط"
         },
         {
           "name": "Silver solder recipe (grams) — easy",
@@ -784,7 +835,8 @@
             2.2,
             2.2
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام فضة (بالغرام) — سهل"
         },
         {
           "name": "Silver solder recipe (grams) — enamelling",
@@ -796,7 +848,8 @@
             6.0,
             1.5
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام فضة (بالغرام) — للمينا"
         },
         {
           "name": "Gold solder recipe (grams) — 18kt 750",
@@ -812,7 +865,8 @@
             1.0,
             1.2
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام ذهب (بالغرام) — عيار 18 (750)"
         },
         {
           "name": "Gold solder recipe (grams) — 14kt 585 hard",
@@ -828,7 +882,8 @@
             0.15,
             0.085
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام ذهب (بالغرام) — عيار 14 (585) قاسي"
         },
         {
           "name": "Gold solder recipe (grams) — 14kt 585 medium",
@@ -844,7 +899,8 @@
             0.185,
             0.115
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام ذهب (بالغرام) — عيار 14 (585) متوسط"
         },
         {
           "name": "Gold solder recipe (grams) — light fusing",
@@ -860,10 +916,13 @@
             5.0,
             1.0
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "وصفة لحام ذهب (بالغرام) — سريع الذوبان"
         }
       ],
-      "note": "photo layout ambiguous, looked like two merged recipes — 18kt: 1.25g 18kt gold + 1.0g fine silver, then separately 2.25g 18kt gold + 0.50g fine silver + 0.25g copper; 14kt: 2.0g 14kt gold + 0.5g fine silver. Re-check original page before using."
+      "note": "photo layout ambiguous, looked like two merged recipes — 18kt: 1.25g 18kt gold + 1.0g fine silver, then separately 2.25g 18kt gold + 0.50g fine silver + 0.25g copper; 14kt: 2.0g 14kt gold + 0.5g fine silver. Re-check original page before using.",
+      "name_ar": "اللحام",
+      "note_ar": "ترتيب الصورة غير واضح، يبدو كوصفتين مدموجتين. عيار 18: ‏1.25 غ ذهب عيار 18 + ‏1.0 غ فضة صافية، ثم منفصلة ‏2.25 غ ذهب عيار 18 + ‏0.50 غ فضة صافية + ‏0.25 غ نحاس. عيار 14: ‏2.0 غ ذهب عيار 14 + ‏0.5 غ فضة صافية. راجع الصفحة الأصلية قبل الاستعمال."
     },
     {
       "id": "casting_fluxes",
@@ -881,7 +940,8 @@
             15,
             15
           ],
-          "unit": "grams"
+          "unit": "grams",
+          "name_ar": "للذهب القاسي"
         },
         {
           "name": "bright silver ingots",
@@ -892,9 +952,12 @@
             15
           ],
           "unit": "grams",
-          "note": "Ammonium chloride: pinch"
+          "note": "Ammonium chloride: pinch",
+          "name_ar": "لسبائك فضة لامعة",
+          "note_ar": "نشادر: رشّة"
         }
-      ]
+      ],
+      "name_ar": "مساعدات الصهر"
     },
     {
       "id": "metal_properties",
@@ -998,7 +1061,8 @@
           "boiling_C": 907,
           "density_g_cm3": 7.14
         }
-      ]
+      ],
+      "name_ar": "خصائص المعادن"
     },
     {
       "id": "costume_alloys",
@@ -1022,7 +1086,8 @@
             20,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "أورو تلمي"
         },
         {
           "name": "Oro Cruscal",
@@ -1040,7 +1105,8 @@
             0,
             70
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "أورو كروسكال"
         },
         {
           "name": "Argentone",
@@ -1058,7 +1124,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "أرجنتوني"
         },
         {
           "name": "Pack Fond",
@@ -1076,7 +1143,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "باك فوند"
         },
         {
           "name": "Alpacca",
@@ -1094,7 +1162,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "ألباكا"
         },
         {
           "name": "Ottone (brass)",
@@ -1112,7 +1181,8 @@
             0,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "نحاس أصفر"
         },
         {
           "name": "Peltro (pewter)",
@@ -1130,7 +1200,8 @@
             900,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "بيوتر (قصدير)"
         },
         {
           "name": "Bronzo (variant A)",
@@ -1148,7 +1219,8 @@
             100,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "برونز (نوع أ)"
         },
         {
           "name": "Bronzo (variant B)",
@@ -1166,9 +1238,11 @@
             250,
             0
           ],
-          "unit": "per_1000"
+          "unit": "per_1000",
+          "name_ar": "برونز (نوع ب)"
         }
-      ]
+      ],
+      "name_ar": "سبائك الإكسسوار"
     }
   ],
   "karat_increase_formula": "fine_gold_needed = weight_of_lower_karat_metal * (higher_karat - lower_karat) / (1000 - higher_karat)"
