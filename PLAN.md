@@ -70,4 +70,4 @@ Goal: from a plain beige reference sheet to a **luxury workshop tool**, with the
 - [ ] 1. Data fixes (waiting for the sheet photos)
 - [x] 2. Technical fixes (7 Dec): icons embedded (offline), status bar opaque, cache v2 + updates, favicon cached, duplicate `silksmith-main/` folder removed, icons compressed
 - [x] Extra (7 Dec): bad-total recipes blocked, cadmium tags + warning, "fineold" name bug fixed, metal table corrected (Hg −38.8 °C, boiling points), karat converter added
-- [x] 3. Design upgrade, Home + all inner screens (7 Dec): black & gold, molten-pour background, 6 photo cards, anvil icon. Siza testing on iPhone.
+- [x] 3. Design upgrade, Home + all inner screens (7 Dec): black & gold, molten-pour background, 6 photo cards, pour icon. Siza testing on iPhone.
