@@ -1,5 +1,5 @@
 // Bump CACHE_NAME on every release so phones pick up the new version.
-const CACHE_NAME = 'silksmith-v16';
+const CACHE_NAME = 'silksmith-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -21,7 +21,10 @@ const ASSETS = [
   './img/costume_alloys.jpg',
   './img/tool_calc.jpg',
   './img/tool_karat.jpg',
-  './img/tool_wire.jpg'
+  './img/tool_wire.jpg',
+  './img/banner_calc.jpg',
+  './img/banner_karat.jpg',
+  './img/banner_wire.jpg'
 ];
 
 self.addEventListener('install', function (event) {

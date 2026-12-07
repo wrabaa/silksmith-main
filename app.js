@@ -448,9 +448,10 @@
     window.scrollTo(0, 0);
     document.body.classList.toggle('inner', parts.length > 0);
     var banner = null;
-    if (parts[0] === 'pickcalc') banner = 'tool_calc';
-    else if (parts[0] === 'karat') banner = 'tool_karat';
-    else if (parts[0] === 'wire') banner = 'tool_wire';
+    // Page banners (Siza's images). Pages without their own yet reuse the button photo.
+    if (parts[0] === 'pickcalc') banner = 'banner_calc';
+    else if (parts[0] === 'karat') banner = 'banner_karat';
+    else if (parts[0] === 'wire') banner = parts[1] === 'rolling' ? 'tool_wire' : 'banner_wire';
     else if ((parts[0] === 'category' || parts[0] === 'item') && findCategory(parts[1])) banner = parts[1];
     document.body.style.setProperty('--banner', banner ? 'url(img/' + banner + '.jpg)' : 'none');
     app.classList.toggle('home', parts.length === 0);
