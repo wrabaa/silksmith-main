@@ -1,6 +1,6 @@
 # SilkSmith — Fix & Upgrade Plan
 
-*Made 6 Dec 2026 (Siza & Claude). Nothing changed yet. This is the to-do list.*
+*Made 6 Dec 2026 (Siza & Claude). Updated 7 Dec: technical fixes done, data fixes still waiting for photos.*
 *Live soon at wrabaa.github.io/silksmith-main/ (turn on Pages first).*
 
 ## The order
@@ -18,6 +18,12 @@
 | Solders | Gold solder 375‰ | 1090 |
 | Solders | Gold solder 500‰ | 1060 |
 | Solders | Gold solder 585‰ | 1040 |
+
+Until then, the app **blocks** these 5 (no gram calculation, shows the real gold content they would give).
+
+### Also to check on the photos (found 7 Dec)
+- **Red gold 750 (dense)**: 167‰ nickel and no silver. Nickel whitens gold, so a column is probably shifted.
+- **Platinum/palladium solder**: has Au, Pt, Ag but no Pd. The Pt column may really be Pd.
 
 ### 2 entries flagged in July, still not checked
 - Silver alloys: the **"925 repair"** line
@@ -62,5 +68,6 @@ Goal: from a plain beige reference sheet to a **luxury workshop tool**, with the
 - [x] Moved from wasiza/silksmith to wrabaa/silksmith-main (6 Dec, same files)
 - [ ] Turn on GitHub Pages (Siza)
 - [ ] 1. Data fixes (waiting for the sheet photos)
-- [ ] 2. Technical fixes (5 min, waiting for Siza's "fix")
+- [x] 2. Technical fixes (7 Dec): icons embedded (offline), status bar opaque, cache v2 + updates, favicon cached, duplicate `silksmith-main/` folder removed, icons compressed
+- [x] Extra (7 Dec): bad-total recipes blocked, cadmium tags + warning, "fineold" name bug fixed, metal table corrected (Hg −38.8 °C, boiling points), karat converter added
 - [ ] 3. Design upgrade (Claude proposes directions, then image prompts)

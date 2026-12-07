@@ -202,3 +202,42 @@ table.ref-table th {
   padding: 20px 0;
   text-align: center;
 }
+
+/* ---------- Dec 2026 additions ---------- */
+
+/* embedded SVG icons (replace the online icon font) */
+svg.ti { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+.back-btn svg.ti { width: 22px; height: 22px; }
+.back-btn { display: flex; align-items: center; color: var(--text-secondary); }
+.hero .hero-icon, .hero .hero-arrow, .card-btn .card-icon { display: flex; align-items: center; }
+
+/* list rows with tags */
+.list-row .row-name { flex: 1; min-width: 0; padding-right: 8px; }
+.list-row .row-end { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.tag { font-size: 10.5px; font-weight: 700; letter-spacing: .03em; padding: 3px 7px; border-radius: 6px; line-height: 1; }
+.tag.cd { background: #f3dcae; color: #8a5a10; border: 0.5px solid #d9b56b; }
+.tag.bad { background: #f2d2c9; color: var(--danger); border: 0.5px solid #d9a394; }
+.legend { font-size: 12px; color: var(--text-secondary); margin: 0 0 12px 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* warnings */
+.warn-banner, .danger-banner {
+  display: flex; gap: 10px; align-items: flex-start;
+  border-radius: 10px; padding: 11px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 14px;
+}
+.warn-banner { background: #f6e4bd; border: 0.5px solid #d9b56b; color: #6e4a0c; }
+.danger-banner { background: #f4d8cf; border: 0.5px solid #d9a394; color: var(--danger); font-weight: 600; }
+.warn-banner svg.ti, .danger-banner svg.ti { width: 18px; height: 18px; margin-top: 1px; }
+.result-row.total { border-top: 0.5px solid var(--border); padding-top: 10px; font-weight: 700; }
+.result-row.big { font-size: 17px; }
+.result-row.big .comp-name { color: var(--text); font-weight: 600; }
+.result-row.big .comp-amount { color: var(--accent); }
+.hint { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 16px; }
+
+/* select arrow (selects are used by the karat converter) */
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%), linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 18px, calc(100% - 13px) 18px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.hero .hero-text { display: flex; flex-direction: column; }

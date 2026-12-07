@@ -748,8 +748,8 @@
         {
           "name": "Silver solder recipe (grams) — hard",
           "components": [
-            "fine_silver",
-            "brass"
+            "Fine silver",
+            "Brass"
           ],
           "ratio": [
             15.0,
@@ -760,8 +760,8 @@
         {
           "name": "Silver solder recipe (grams) — medium",
           "components": [
-            "fine_silver",
-            "brass"
+            "Fine silver",
+            "Brass"
           ],
           "ratio": [
             15.0,
@@ -772,9 +772,9 @@
         {
           "name": "Silver solder recipe (grams) — easy",
           "components": [
-            "fine_silver",
-            "copper",
-            "zinc"
+            "Fine silver",
+            "Copper",
+            "Zinc"
           ],
           "ratio": [
             5.6,
@@ -786,8 +786,8 @@
         {
           "name": "Silver solder recipe (grams) — enamelling",
           "components": [
-            "fine_silver",
-            "copper"
+            "Fine silver",
+            "Copper"
           ],
           "ratio": [
             6.0,
@@ -798,10 +798,10 @@
         {
           "name": "Gold solder recipe (grams) — 18kt 750",
           "components": [
-            "fineold",
-            "fine_silver",
-            "copper",
-            "cadmium"
+            "Fine gold",
+            "Fine silver",
+            "Copper",
+            "Cadmium"
           ],
           "ratio": [
             7.5,
@@ -814,10 +814,10 @@
         {
           "name": "Gold solder recipe (grams) — 14kt 585 hard",
           "components": [
-            "fineold",
-            "fine_silver",
-            "copper",
-            "cadmium"
+            "Fine gold",
+            "Fine silver",
+            "Copper",
+            "Cadmium"
           ],
           "ratio": [
             0.585,
@@ -830,10 +830,10 @@
         {
           "name": "Gold solder recipe (grams) — 14kt 585 medium",
           "components": [
-            "fineold",
-            "fine_silver",
-            "copper",
-            "cadmium"
+            "Fine gold",
+            "Fine silver",
+            "Copper",
+            "Cadmium"
           ],
           "ratio": [
             0.585,
@@ -846,10 +846,10 @@
         {
           "name": "Gold solder recipe (grams) — light fusing",
           "components": [
-            "fineold",
-            "fine_silver",
-            "copper",
-            "zinc"
+            "Fine gold",
+            "Fine silver",
+            "Copper",
+            "Zinc"
           ],
           "ratio": [
             2.0,
@@ -871,8 +871,8 @@
         {
           "name": "tough gold",
           "components": [
-            "powdered_charcoal",
-            "ammonium_chloride"
+            "Powdered charcoal",
+            "Ammonium chloride"
           ],
           "ratio": [
             15,
@@ -883,13 +883,13 @@
         {
           "name": "bright silver ingots",
           "components": [
-            "powdered_charcoal"
+            "Powdered charcoal"
           ],
           "ratio": [
             15
           ],
           "unit": "grams",
-          "note": "ammonium chloride: pinch"
+          "note": "Ammonium chloride: pinch"
         }
       ]
     },
@@ -901,93 +901,93 @@
       "items": [
         {
           "name": "Au",
-          "melting_C": 1063,
-          "boiling_C": 2600,
+          "melting_C": 1064,
+          "boiling_C": 2856,
           "density_g_cm3": 19.3
         },
         {
           "name": "Ag",
-          "melting_C": 960,
-          "boiling_C": 1950,
+          "melting_C": 962,
+          "boiling_C": 2162,
           "density_g_cm3": 10.5
         },
         {
           "name": "Cu",
-          "melting_C": 1083,
-          "boiling_C": 2310,
+          "melting_C": 1085,
+          "boiling_C": 2562,
           "density_g_cm3": 8.9
         },
         {
           "name": "Pt",
-          "melting_C": 1773,
-          "boiling_C": 4300,
+          "melting_C": 1768,
+          "boiling_C": 3825,
           "density_g_cm3": 21.45
         },
         {
           "name": "Ir",
-          "melting_C": 2360,
-          "boiling_C": 4400,
-          "density_g_cm3": 22.42
+          "melting_C": 2446,
+          "boiling_C": 4428,
+          "density_g_cm3": 22.56
         },
         {
           "name": "Rh",
-          "melting_C": 1965,
-          "boiling_C": 2600,
+          "melting_C": 1964,
+          "boiling_C": 3695,
           "density_g_cm3": 12.4
         },
         {
           "name": "Ru",
-          "melting_C": 2360,
-          "boiling_C": 4400,
-          "density_g_cm3": 12.05
+          "melting_C": 2334,
+          "boiling_C": 4150,
+          "density_g_cm3": 12.37
         },
         {
           "name": "Pd",
-          "melting_C": 1550,
-          "boiling_C": 2540,
-          "density_g_cm3": 12.1
+          "melting_C": 1555,
+          "boiling_C": 2963,
+          "density_g_cm3": 12.02
         },
         {
           "name": "Al",
-          "melting_C": 659,
-          "boiling_C": 1800,
+          "melting_C": 660,
+          "boiling_C": 2470,
           "density_g_cm3": 2.7
         },
         {
           "name": "Fe",
-          "melting_C": 1535,
-          "boiling_C": 3000,
+          "melting_C": 1538,
+          "boiling_C": 2862,
           "density_g_cm3": 7.85
         },
         {
           "name": "Hg",
-          "melting_C": 38.9,
-          "boiling_C": 356,
-          "density_g_cm3": 13.5
+          "melting_C": -38.8,
+          "boiling_C": 357,
+          "density_g_cm3": 13.53
         },
         {
           "name": "Ni",
           "melting_C": 1455,
-          "boiling_C": 2900,
+          "boiling_C": 2913,
           "density_g_cm3": 8.9
         },
         {
           "name": "Pb",
           "melting_C": 327,
-          "boiling_C": 1525,
-          "density_g_cm3": 11.38
+          "boiling_C": 1749,
+          "density_g_cm3": 11.34
         },
         {
           "name": "Sn",
-          "melting_C": 233,
-          "boiling_C": 1500,
-          "density_g_cm3": 7.25
+          "melting_C": 232,
+          "boiling_C": 2602,
+          "density_g_cm3": 7.29
         },
         {
           "name": "Cd",
           "melting_C": 321,
           "boiling_C": 767,
-          "density_g_cm3": 8.64
+          "density_g_cm3": 8.65
         },
         {
           "name": "Zn",

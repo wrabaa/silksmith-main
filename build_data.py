@@ -1,4 +1,11 @@
 import json
+import re
+
+def nice(key):
+    # "fine_gold_g" -> "Fine gold", "powdered_charcoal_g" -> "Powdered charcoal"
+    # (the old code used key.replace("_g", "") which turned "fine_gold" into "fineold")
+    k = re.sub(r'_g$', '', key).replace('_', ' ').strip()
+    return k[:1].upper() + k[1:]
 
 with open('alloy_data_source.json') as f:
     src = json.load(f)
@@ -101,11 +108,11 @@ for grade, ratio in ss.items():
 
 practical = src["practical_solder_recipes_grams"]
 for label, recipe in practical["silver_solders"].items():
-    comps = [k.replace("_g", "") for k in recipe.keys()]
+    comps = [nice(k) for k in recipe.keys()]
     ratio = list(recipe.values())
     solder_items.append(item(f"Silver solder recipe (grams) — {label}", comps, ratio, unit="grams"))
 for label, recipe in practical["gold_solders"].items():
-    comps = [k.replace("_g", "") for k in recipe.keys()]
+    comps = [nice(k) for k in recipe.keys()]
     ratio = list(recipe.values())
     solder_items.append(item(f"Gold solder recipe (grams) — {label.replace('_',' ')}", comps, ratio, unit="grams"))
 
@@ -120,9 +127,9 @@ for label, recipe in practical["casting_fluxes"].items():
     note = None
     for k, v in recipe.items():
         if isinstance(v, str):
-            note = f"{k.replace('_',' ')}: {v}"
+            note = f"{nice(k)}: {v}"
             continue
-        comps.append(k.replace("_g", ""))
+        comps.append(nice(k))
         ratio.append(v)
     flux_items.append(item(label.replace("_", " "), comps, ratio, unit="grams", note=note))
 

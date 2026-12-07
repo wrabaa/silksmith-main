@@ -1,14 +1,17 @@
-const CACHE_NAME = 'silksmith-v1';
+// Bump CACHE_NAME on every release so phones pick up the new version.
+const CACHE_NAME = 'silksmith-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './data.js',
+  './icons.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon-180.png'
+  './icons/apple-touch-icon-180.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', function (event) {
@@ -32,11 +35,23 @@ self.addEventListener('activate', function (event) {
 });
 
 self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // The page itself: network first (get updates when online), cached copy when offline.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (c) { c.put('./index.html', copy); });
+        return res;
+      }).catch(function () { return caches.match('./index.html'); })
+    );
+    return;
+  }
+  // Everything else: cache first.
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      return cached || fetch(event.request).catch(function () {
-        return caches.match('./index.html');
-      });
+    caches.match(req).then(function (cached) {
+      return cached || fetch(req);
     })
   );
 });
