@@ -202,3 +202,12 @@ table.ref-table th { color: var(--text-secondary); font-weight: 700; font-size: 
   #app.home { height: auto; overflow: visible; }
   #app.home .grid { grid-template-rows: repeat(3, 110px); }
 }
+
+/* Arabic names next to metal symbols */
+.comp-name { display: flex; align-items: baseline; gap: 10px; }
+.comp-name .sym { color: var(--text); font-weight: 700; }
+.ar { font-family: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", "Segoe UI", sans-serif; color: var(--text-secondary); font-weight: 600; font-size: 0.95em; }
+table.ref-table th, table.ref-table td { padding: 12px 7px; }
+table.ref-table td.ar-col, table.ref-table th.ar-col { text-align: right; color: var(--text); font-weight: 600; font-family: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", "Segoe UI", sans-serif; text-transform: none; letter-spacing: 0; }
+table.ref-table th.ar-col { color: var(--text-secondary); font-size: 13px; }
+@media (max-width: 380px) { table.ref-table { font-size: 13.5px; } table.ref-table th, table.ref-table td { padding: 11px 5px; } }

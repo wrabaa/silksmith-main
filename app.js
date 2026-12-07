@@ -26,6 +26,22 @@
     return '<svg class="ti' + (alt ? ' alt' : '') + '" viewBox="0 0 24 24" ' + attrs + ' aria-hidden="true">' + ic.body + '</svg>';
   }
 
+  // ---------- Arabic names for metals and materials ----------
+  var AR = {
+    'Au': 'ذهب', 'Ag': 'فضة', 'Cu': 'نحاس', 'Pt': 'بلاتين', 'Ir': 'إيريديوم', 'Rh': 'روديوم',
+    'Ru': 'روثينيوم', 'Pd': 'بلاديوم', 'Al': 'ألمنيوم', 'Fe': 'حديد', 'Hg': 'زئبق', 'Ni': 'نيكل',
+    'Pb': 'رصاص', 'Sn': 'قصدير', 'Cd': 'كادميوم', 'Zn': 'زنك',
+    'Fine gold': 'ذهب', 'Fine silver': 'فضة', 'Copper': 'نحاس', 'Cadmium': 'كادميوم', 'Zinc': 'زنك',
+    'Brass': 'نحاس أصفر', 'Powdered charcoal': 'فحم', 'Ammonium chloride': 'نشادر'
+  };
+  function ar(name) {
+    var a = AR[name];
+    return a ? '<span class="ar" lang="ar" dir="rtl">' + a + '</span>' : '';
+  }
+  function compLabel(name) {
+    return '<span class="comp-name"><span class="sym">' + esc(name) + '</span>' + ar(name) + '</span>';
+  }
+
   // ---------- Safety checks on a recipe ----------
 
   function recipeSum(it) {
@@ -108,9 +124,9 @@
     }
 
     if (cat.type === 'reference') {
-      html += '<table class="ref-table"><tr><th>Metal</th><th>Melt °C</th><th>Boil °C</th><th>Density g/cm³</th></tr>';
+      html += '<table class="ref-table"><tr><th>Metal</th><th class="ar-col">عربي</th><th>Melt °C</th><th>Boil °C</th><th>g/cm³</th></tr>';
       cat.items.forEach(function (row) {
-        html += '<tr><td>' + esc(row.name) + '</td><td>' + row.melting_C + '</td><td>' + row.boiling_C + '</td><td>' + row.density_g_cm3 + '</td></tr>';
+        html += '<tr><td>' + esc(row.name) + '</td><td class="ar-col" lang="ar" dir="rtl">' + (AR[row.name] || '') + '</td><td>' + row.melting_C + '</td><td>' + row.boiling_C + '</td><td>' + row.density_g_cm3 + '</td></tr>';
       });
       html += '</table>';
     } else {
@@ -146,7 +162,7 @@
       html += '<div class="danger-banner">' + iconClass('ti-alert-triangle') + '<span>' + esc(badTotalWarning(it)) + '</span></div>';
       html += '<div class="section-label">As written on the sheet (‰)</div><div class="results">';
       it.components.forEach(function (c, i) {
-        html += '<div class="result-row"><span class="comp-name">' + esc(c) + '</span><span class="comp-amount">' + it.ratio[i] + '</span></div>';
+        html += '<div class="result-row">' + compLabel(c) + '<span class="comp-amount">' + it.ratio[i] + '</span></div>';
       });
       html += '<div class="result-row total"><span class="comp-name">Total</span><span class="comp-amount">' + recipeSum(it) + '</span></div></div>';
       app.innerHTML = html;
@@ -168,7 +184,7 @@
         var r = it.ratio[i];
         if (!r) return;
         var grams = sum > 0 ? (r / sum) * wt : 0;
-        rows += '<div class="result-row"><span class="comp-name">' + esc(c) + '</span><span class="comp-amount">' + round(grams) + ' g</span></div>';
+        rows += '<div class="result-row">' + compLabel(c) + '<span class="comp-amount">' + round(grams) + ' g</span></div>';
       });
       box.innerHTML = rows || '<div class="empty">No components to show</div>';
     }
