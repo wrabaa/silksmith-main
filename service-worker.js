@@ -1,5 +1,5 @@
 // Bump CACHE_NAME on every release so phones pick up the new version.
-const CACHE_NAME = 'silksmith-v21';
+const CACHE_NAME = 'silksmith-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -47,7 +47,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+        keys.filter(function (k) { return k.indexOf('silksmith-') === 0 && k !== CACHE_NAME; })   /* 2026-12-13: only SilkSmith's OWN old copies; RISEN, QIYAM and Green Eye share this address (wrabaa.github.io) */.map(function (k) { return caches.delete(k); })
       );
     })
   );
